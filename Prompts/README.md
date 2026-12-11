@@ -57,6 +57,12 @@ Project Documentation :-
 - Copilot added navigation links below the form action so users can move from Login to Register and from Register to Login.
 - I asked Copilot to add hover underline and pointer cursor behavior to the navigation links.
 - I used Copilot to run frontend tests, build, and lint checks after the shared Auth page changes. All checks passed.
+- I asked Copilot to create a protected profile endpoint for the authenticated user.
+- Copilot added a profile service to fetch public user fields, a profile controller, and `GET /api/profile`.
+- Copilot created a dedicated `authenticate.middleware.js` file for bearer-token verification.
+- The profile route now uses the dedicated authentication middleware instead of the helper utility.
+- Copilot added profile tests for service output, controller response, route registration, and JWT authentication.
+- I ran the complete backend test suite after separating the middleware. All 15 tests passed.
 
 ### Reflection on AI Impact
 
@@ -77,3 +83,5 @@ I still reviewed every AI-generated change and tested the important behavior mys
 The login and database troubleshooting work demonstrated how AI can diagnose errors from command output. Copilot traced the connection error to the eager database connection in `db.js`, separated startup connection logic from module imports, and preserved production startup behavior. I reviewed the change and confirmed that the complete backend test suite passed cleanly.
 
 The shared Auth page update showed how AI can consolidate similar frontend flows without duplicating the design. Copilot reused the registration layout for login, added mode-specific validation and API calls, and updated responsive navbar behavior. On mobile, the Login button is hidden and only the profile icon is shown. I reviewed the route, form, and mobile layout, then validated the frontend with tests, build, and lint.
+
+The profile endpoint update showed how AI can separate concerns across service, controller, route, middleware, and test layers. Copilot moved JWT authentication out of the generic helper file into a dedicated middleware, added profile data retrieval, and kept the route protected. I reviewed the middleware behavior and validated the complete backend test suite.
