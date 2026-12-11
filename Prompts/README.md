@@ -26,6 +26,15 @@ Project Documentation :-
   - Replacing the placeholder authentication route with the registration route.
 - Copilot also added focused tests for password hashing, database insert parameters, input validation, and route registration.
 - I used Copilot to run syntax checks and the backend test suite. The test suite passed all three registration tests.
+- I also asked Copilot to implement the frontend registration experience with React Router, RTK Query, Tailwind CSS, MUI, Lucide React, Formik, Yup, and React Hot Toast.
+- Copilot created the registration page, navbar, layout, and `authApi.js` mutation, then connected the page to `POST /api/auth/register`.
+- Copilot helped add frontend validation, password show/hide functionality, responsive layouts, dark/light theme settings, a custom cursor, and a settings drawer.
+- I asked Copilot to improve the design through several review cycles, including form spacing, input border radius, required markers, icon colors, dark-mode field visibility, and mobile drawer behavior.
+- Copilot also helped redesign the registration page around a full-page `register-bg.mp4` background from the frontend assets folder.
+- I asked Copilot to keep the registration page focused on a single form section, remove the decorative side panel, and center the form over the video background.
+- Copilot adjusted mobile spacing by adding responsive horizontal padding and a smaller card width for narrow screens.
+- I asked Copilot to improve the dark-mode presentation of the registration panel, buttons, input labels, password icon, and shared color variables.
+- I used Copilot to run frontend build and lint checks after the changes. The build and lint checks passed.
 
 ### Reflection on AI Impact
 
@@ -35,4 +44,8 @@ The most valuable impact was the ability to quickly connect the user request to 
 
 At the same time, I treated the generated implementation as a starting point rather than accepting it without review. I verified the code through syntax checks and tests, and I inspected the project files to ensure the implementation matched the existing architecture. This approach made AI useful as a productive coding partner while keeping final technical responsibility with me.
 
-4.  
+For the frontend, AI also helped me iterate quickly on design feedback. I could describe visual issues from screenshots, ask for targeted fixes, and then validate the result with the production build and linter. This reduced repetitive manual work, especially when applying the shared palette, fixing dark-mode contrast, and adjusting responsive behavior.
+
+The video-background update showed how AI can turn visual feedback into targeted code changes. I described the desired full-page layout and mobile spacing, and Copilot updated the registration section, responsive widths, video layer, and overlay. I reviewed the result and validated it with the frontend build and linter.
+
+I still reviewed every AI-generated change and tested the important behavior myself. AI accelerated implementation and design iteration, but I remained responsible for checking the final output, deciding which changes matched the request, and ensuring the frontend stayed usable on desktop and mobile.

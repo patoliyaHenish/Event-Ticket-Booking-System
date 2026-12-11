@@ -1,0 +1,211 @@
+import {
+  Button,
+  Drawer,
+  IconButton,
+  Switch,
+  Tooltip,
+  Typography,
+} from '@mui/material'
+import { Settings, Ticket, X } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { useState } from 'react'
+
+import { useSettings } from '../context/settings'
+
+function Navbar() {
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const {
+    theme,
+    setTheme,
+    showCustomCursor,
+    setShowCustomCursor,
+  } = useSettings()
+
+  return (
+    <>
+      <nav
+        className="flex items-center justify-between border-b px-6 py-4"
+        aria-label="Main navigation"
+        style={{
+          backgroundColor: 'var(--color-surface)',
+          borderColor: 'var(--color-border)',
+        }}
+      >
+        <Link
+          className="flex items-center gap-2 text-xl font-bold"
+          to="/"
+          style={{ color: 'var(--color-text)' }}
+        >
+          <Ticket aria-hidden="true" style={{ color: 'var(--color-primary)' }} />
+          Event Tickets
+        </Link>
+        <div className="flex items-center gap-3">
+          <Tooltip title="Site settings">
+            <IconButton
+              aria-label="Open site settings"
+              onClick={() => setSettingsOpen(true)}
+              style={{ color: 'var(--color-text)' }}
+            >
+              <Settings />
+            </IconButton>
+          </Tooltip>
+          <Button
+            component={Link}
+            to="/register"
+            variant="contained"
+            sx={{
+              backgroundColor:
+                theme === 'dark'
+                  ? 'var(--color-primary-dark)'
+                  : 'var(--color-primary)',
+              color: 'var(--color-white)',
+              boxShadow: 'none',
+              '&:hover': {
+                backgroundColor:
+                  theme === 'dark'
+                    ? 'var(--color-primary)'
+                    : 'var(--color-primary-dark)',
+                boxShadow: 'none',
+              },
+            }}
+          >
+            Register
+          </Button>
+        </div>
+      </nav>
+
+      <Drawer
+        anchor="right"
+        open={settingsOpen}
+        onClose={() => setSettingsOpen(false)}
+        PaperProps={{
+          sx: {
+            width: { xs: '100%', sm: 380 },
+            backgroundColor: 'var(--color-surface)',
+            color: 'var(--color-text)',
+            backgroundImage: 'none',
+          },
+        }}
+      >
+        <div
+          className="min-h-full p-6"
+          style={{
+            background:
+              'linear-gradient(160deg, var(--color-surface), var(--color-background))',
+          }}
+        >
+          <div
+            className="mb-8 rounded-2xl border p-5"
+            style={{
+              backgroundColor: 'color-mix(in srgb, var(--color-primary) 10%, transparent)',
+              borderColor: 'color-mix(in srgb, var(--color-primary) 28%, transparent)',
+            }}
+          >
+            <div className="flex items-center justify-between gap-4">
+              <Typography
+                variant="h5"
+                component="h2"
+                fontWeight={700}
+                style={{ color: 'var(--color-text)' }}
+              >
+                Site settings
+              </Typography>
+              <IconButton
+                aria-label="Close site settings"
+                onClick={() => setSettingsOpen(false)}
+                className="sm:hidden"
+                style={{ color: 'var(--color-text)' }}
+              >
+                <X />
+              </IconButton>
+            </div>
+            <Typography
+              className="mt-2"
+              style={{ color: 'var(--color-muted)' }}
+            >
+              Personalize your event booking experience.
+            </Typography>
+          </div>
+
+          <div
+            className="flex items-center justify-between rounded-xl border p-4"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+            }}
+          >
+            <div>
+              <Typography
+                fontWeight={600}
+                style={{ color: 'var(--color-text)' }}
+              >
+                Dark theme
+              </Typography>
+              <Typography
+                variant="body2"
+                style={{ color: 'var(--color-muted)' }}
+              >
+                Use a darker color palette.
+              </Typography>
+            </div>
+            <Switch
+              checked={theme === 'dark'}
+              onChange={(event) =>
+                setTheme(event.target.checked ? 'dark' : 'light')
+              }
+              inputProps={{ 'aria-label': 'Toggle dark theme' }}
+              sx={{
+                '& .MuiSwitch-switchBase.Mui-checked': {
+                  color: 'var(--color-primary)',
+                },
+                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+                  backgroundColor: 'var(--color-primary)',
+                },
+              }}
+            />
+          </div>
+
+          <div
+            className="mt-4 flex items-center justify-between rounded-xl border p-4"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+            }}
+          >
+            <div>
+              <Typography
+                fontWeight={600}
+                style={{ color: 'var(--color-text)' }}
+              >
+                Custom cursor
+              </Typography>
+              <Typography
+                variant="body2"
+                style={{ color: 'var(--color-muted)' }}
+              >
+                Show the custom pointer on desktop.
+              </Typography>
+            </div>
+            <Switch
+              checked={showCustomCursor}
+              onChange={(event) =>
+                setShowCustomCursor(event.target.checked)
+              }
+              inputProps={{ 'aria-label': 'Toggle custom cursor' }}
+              sx={{
+                '& .MuiSwitch-switchBase.Mui-checked': {
+                  color: 'var(--color-primary)',
+                },
+                '& .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track': {
+                  backgroundColor: 'var(--color-primary)',
+                },
+              }}
+            />
+          </div>
+        </div>
+      </Drawer>
+    </>
+  )
+}
+
+export default Navbar
