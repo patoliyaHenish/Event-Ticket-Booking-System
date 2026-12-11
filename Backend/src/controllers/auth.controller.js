@@ -1,4 +1,5 @@
 import { loginUser, registerUser } from '../services/auth.service.js';
+import { setAuthTokenCookie } from '../utils/helper.js';
 
 export const register = async (req, res, next) => {
   try {
@@ -25,9 +26,11 @@ export const login = async (req, res, next) => {
   try {
     const result = await loginUser(req.body);
 
+    setAuthTokenCookie(res, result.token);
+
     return res.status(200).json({
       message: 'Login successful.',
-      ...result
+      user: result.user
     });
   } catch (error) {
     if (error.code === 'VALIDATION_ERROR') {

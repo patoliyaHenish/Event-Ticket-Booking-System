@@ -63,6 +63,13 @@ Project Documentation :-
 - The profile route now uses the dedicated authentication middleware instead of the helper utility.
 - Copilot added profile tests for service output, controller response, route registration, and JWT authentication.
 - I ran the complete backend test suite after separating the middleware. All 15 tests passed.
+- I asked Copilot to display the logged-in user's profile initial in the navbar using the profile API.
+- Copilot added a profile RTK Query endpoint and called it when the backend authentication cookie was present.
+- The navbar now replaces the Login button and mobile profile icon with the user's first name initial after a successful profile request.
+- I asked Copilot to store the JWT in an HTTP-only cookie from the backend instead of exposing it to frontend JavaScript.
+- Copilot updated the login controller to set `auth_token`, removed token handling from the frontend cookie utility, and made authentication read the cookie.
+- Copilot added shared `setAuthTokenCookie()` and `getAuthTokenCookie()` helpers in `helper.js` for consistent cookie creation and parsing.
+- I ran both backend and frontend validation after the cookie changes. All 16 backend tests passed, and frontend tests, build, and lint passed.
 
 ### Reflection on AI Impact
 
@@ -85,3 +92,5 @@ The login and database troubleshooting work demonstrated how AI can diagnose err
 The shared Auth page update showed how AI can consolidate similar frontend flows without duplicating the design. Copilot reused the registration layout for login, added mode-specific validation and API calls, and updated responsive navbar behavior. On mobile, the Login button is hidden and only the profile icon is shown. I reviewed the route, form, and mobile layout, then validated the frontend with tests, build, and lint.
 
 The profile endpoint update showed how AI can separate concerns across service, controller, route, middleware, and test layers. Copilot moved JWT authentication out of the generic helper file into a dedicated middleware, added profile data retrieval, and kept the route protected. I reviewed the middleware behavior and validated the complete backend test suite.
+
+The profile UI and HTTP-only cookie update showed how AI can connect backend security with frontend behavior. Copilot moved token ownership to the backend, used a shared helper for cookie creation and parsing, and connected the profile API to the navbar. I reviewed the authentication flow and confirmed that backend tests, frontend tests, build, and lint all passed.

@@ -18,7 +18,15 @@ export const authApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Auth'],
     }),
+    profile: builder.query({
+      query: () => '/profile',
+      providesTags: ['Auth'],
+    }),
   }),
 })
 
-export const { useLoginMutation, useRegisterMutation } = authApi
+export const {
+  useLoginMutation,
+  useProfileQuery,
+  useRegisterMutation,
+} = authApi

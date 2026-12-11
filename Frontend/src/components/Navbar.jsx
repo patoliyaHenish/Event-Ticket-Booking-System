@@ -10,16 +10,20 @@ import { Settings, Ticket, UserRound, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
+import { useProfileQuery } from '../api/authApi'
 import { useSettings } from '../context/settings'
 
 function Navbar() {
   const [settingsOpen, setSettingsOpen] = useState(false)
+  const { data: profileData } = useProfileQuery()
   const {
     theme,
     setTheme,
     showCustomCursor,
     setShowCustomCursor,
   } = useSettings()
+  const profile = profileData?.profile
+  const initial = profile?.name?.trim()?.charAt(0).toUpperCase()
 
   return (
     <>
@@ -49,40 +53,61 @@ function Navbar() {
               <Settings />
             </IconButton>
           </Tooltip>
-          <Button
-            component={Link}
-            to="/login"
-            variant="contained"
-            sx={{
-              display: { xs: 'none', sm: 'inline-flex' },
-              backgroundColor:
-                theme === 'dark'
-                  ? 'var(--color-primary-dark)'
-                  : 'var(--color-primary)',
-              color: 'var(--color-white)',
-              boxShadow: 'none',
-              '&:hover': {
-                backgroundColor:
-                  theme === 'dark'
-                    ? 'var(--color-primary)'
-                    : 'var(--color-primary-dark)',
-                boxShadow: 'none',
-              },
-            }}
-          >
-            Login
-          </Button>
-          <IconButton
-            component={Link}
-            to="/login"
-            aria-label="Login"
-            sx={{
-              display: { xs: 'inline-flex', sm: 'none' },
-            }}
-            style={{ color: 'var(--color-text)' }}
-          >
-            <UserRound />
-          </IconButton>
+          {initial ? (
+            <Tooltip title={profile.name}>
+              <IconButton
+                aria-label={`Open ${profile.name} profile`}
+                sx={{
+                  width: 40,
+                  height: 40,
+                  backgroundColor: 'var(--color-primary)',
+                  color: 'var(--color-white)',
+                  '&:hover': {
+                    backgroundColor: 'var(--color-primary-dark)',
+                  },
+                }}
+              >
+                {initial}
+              </IconButton>
+            </Tooltip>
+          ) : (
+            <>
+              <Button
+                component={Link}
+                to="/login"
+                variant="contained"
+                sx={{
+                  display: { xs: 'none', sm: 'inline-flex' },
+                  backgroundColor:
+                    theme === 'dark'
+                      ? 'var(--color-primary-dark)'
+                      : 'var(--color-primary)',
+                  color: 'var(--color-white)',
+                  boxShadow: 'none',
+                  '&:hover': {
+                    backgroundColor:
+                      theme === 'dark'
+                        ? 'var(--color-primary)'
+                        : 'var(--color-primary-dark)',
+                    boxShadow: 'none',
+                  },
+                }}
+              >
+                Login
+              </Button>
+              <IconButton
+                component={Link}
+                to="/login"
+                aria-label="Login"
+                sx={{
+                  display: { xs: 'inline-flex', sm: 'none' },
+                }}
+                style={{ color: 'var(--color-text)' }}
+              >
+                <UserRound />
+              </IconButton>
+            </>
+          )}
         </div>
       </nav>
 

@@ -1,9 +1,23 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+} from 'react-router-dom'
 import { Toaster } from 'react-hot-toast'
 
 import CustomCursor from './components/CustomCursor'
+import { useProfileQuery } from './api/authApi'
 import Layout from './layout/Layout'
 import Auth from './pages/Auth/Auth'
+
+function AuthRoute({ children }) {
+  const { data: profileData, isLoading } = useProfileQuery()
+
+  if (isLoading) return null
+
+  return profileData?.profile ? <Navigate to="/" replace /> : children
+}
 
 function App() {
   return (
@@ -23,8 +37,22 @@ function App() {
                 </h1>
               }
             />
-            <Route path="/register" element={<Auth mode="register" />} />
-            <Route path="/login" element={<Auth mode="login" />} />
+            <Route
+              path="/register"
+              element={
+                <AuthRoute>
+                  <Auth mode="register" />
+                </AuthRoute>
+              }
+            />
+            <Route
+              path="/login"
+              element={
+                <AuthRoute>
+                  <Auth mode="login" />
+                </AuthRoute>
+              }
+            />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -13,10 +13,6 @@ export const baseApi = createApi({
         cache: 'no-store',
       }),
     prepareHeaders: (headers) => {
-      const token = localStorage.getItem('token')
-      if (token) {
-        headers.set('Authorization', `Bearer ${token}`)
-      }
       headers.set('Cache-Control', 'no-cache, no-store, must-revalidate')
       headers.set('Pragma', 'no-cache')
       return headers

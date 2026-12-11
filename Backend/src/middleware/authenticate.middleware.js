@@ -1,10 +1,8 @@
 import jwt from 'jsonwebtoken';
+import { getAuthTokenCookie } from '../utils/helper.js';
 
 export const authenticate = (req, res, next) => {
-  const authorization = req.headers.authorization;
-  const token = authorization?.startsWith('Bearer ')
-    ? authorization.slice(7)
-    : null;
+  const token = getAuthTokenCookie(req.headers.cookie);
 
   if (!token) {
     return res.status(401).json({ message: 'Authentication required.' });

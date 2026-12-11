@@ -123,6 +123,62 @@ test('login controller returns 401 for invalid credentials', async (t) => {
   assert.equal(responseBody.message, 'Invalid email or password.');
 });
 
+test('login controller sets an HTTP-only auth cookie', async (t) => {
+  const originalExecute = pool.execute;
+  const originalSecret = process.env.JWT_SECRET;
+  const passwordHash = await bcrypt.hash('Test@123', 10);
+
+  process.env.JWT_SECRET = 'test-jwt-secret';
+  pool.execute = async () => [[{
+    id: 7,
+    name: 'Test User',
+    email: 'test@gmail.com',
+    password: passwordHash,
+    role: 'user'
+  }]];
+
+  t.after(() => {
+    pool.execute = originalExecute;
+    process.env.JWT_SECRET = originalSecret;
+  });
+
+  let cookieName;
+  let cookieValue;
+  let cookieOptions;
+  let responseBody;
+
+  await login(
+    {
+      body: {
+        email: 'test@gmail.com',
+        password: 'Test@123'
+      }
+    },
+    {
+      cookie(name, value, options) {
+        cookieName = name;
+        cookieValue = value;
+        cookieOptions = options;
+        return this;
+      },
+      status() {
+        return this;
+      },
+      json(body) {
+        responseBody = body;
+        return this;
+      }
+    },
+    () => assert.fail('next should not be called')
+  );
+
+  assert.equal(cookieName, 'auth_token');
+  assert.equal(jwt.verify(cookieValue, 'test-jwt-secret').id, 7);
+  assert.equal(cookieOptions.httpOnly, true);
+  assert.equal(cookieOptions.sameSite, 'strict');
+  assert.equal(responseBody.token, undefined);
+});
+
 test('auth routes expose POST /login', () => {
   const route = authRoutes.stack.find(
     (layer) => layer.route?.path === '/login' && layer.route.methods.post

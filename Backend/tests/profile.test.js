@@ -84,7 +84,7 @@ test('profile route exposes authenticated GET /', () => {
   assert.equal(route.route.stack.length, 2);
 });
 
-test('authenticate verifies a bearer token', (t) => {
+test('authenticate verifies the auth cookie', (t) => {
   const originalSecret = process.env.JWT_SECRET;
   process.env.JWT_SECRET = 'test-jwt-secret';
   const token = jwt.sign(
@@ -94,7 +94,7 @@ test('authenticate verifies a bearer token', (t) => {
   let nextCalled = false;
   const req = {
     headers: {
-      authorization: `Bearer ${token}`
+      cookie: `auth_token=${token}`
     }
   };
 
