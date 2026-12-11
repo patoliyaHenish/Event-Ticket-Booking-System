@@ -41,6 +41,14 @@ Project Documentation :-
 - Copilot adjusted mobile spacing by adding responsive horizontal padding and a smaller card width for narrow screens.
 - I asked Copilot to improve the dark-mode presentation of the registration panel, buttons, input labels, password icon, and shared color variables.
 - I used Copilot to run frontend build and lint checks after the changes. The build and lint checks passed.
+- I asked Copilot to implement the login flow using the same controller, service, route, validation, and test structure as registration.
+- Copilot added login Yup validation, bcrypt credential verification, JWT token generation, login controller responses, and `POST /api/auth/login`.
+- Copilot added login tests for successful authentication, invalid credentials, controller responses, route registration, input normalization, and validation errors.
+- I used the credentials `test@gmail.com` and `Test@123` in the login and registration tests.
+- Copilot investigated the database connection error shown by `npm test`.
+- The error was caused by `db.js` automatically opening a database connection whenever the module was imported, including during tests.
+- Copilot moved the connection check into a `connectDatabase()` function and called it only from `index.js`, so tests no longer connect to the database.
+- I ran the complete backend test suite again. All 11 tests passed without the database connection error.
 
 ### Reflection on AI Impact
 
@@ -57,3 +65,5 @@ The video-background update showed how AI can turn visual feedback into targeted
 The backend validation update also showed the benefit of using AI for a focused architectural change. Copilot inspected the existing Express route and controller, added a reusable middleware pattern, and matched the backend rules to the frontend form. I reviewed the schema and response format, then validated the implementation with backend tests.
 
 I still reviewed every AI-generated change and tested the important behavior myself. AI accelerated implementation and design iteration, but I remained responsible for checking the final output, deciding which changes matched the request, and ensuring the frontend stayed usable on desktop and mobile.
+
+The login and database troubleshooting work demonstrated how AI can diagnose errors from command output. Copilot traced the connection error to the eager database connection in `db.js`, separated startup connection logic from module imports, and preserved production startup behavior. I reviewed the change and confirmed that the complete backend test suite passed cleanly.

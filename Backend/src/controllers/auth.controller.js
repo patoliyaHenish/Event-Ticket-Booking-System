@@ -1,4 +1,4 @@
-import { registerUser } from '../services/auth.service.js';
+import { loginUser, registerUser } from '../services/auth.service.js';
 
 export const register = async (req, res, next) => {
   try {
@@ -15,6 +15,27 @@ export const register = async (req, res, next) => {
 
     if (error.code === 'USER_EXISTS') {
       return res.status(409).json({ message: error.message });
+    }
+
+    return next(error);
+  }
+};
+
+export const login = async (req, res, next) => {
+  try {
+    const result = await loginUser(req.body);
+
+    return res.status(200).json({
+      message: 'Login successful.',
+      ...result
+    });
+  } catch (error) {
+    if (error.code === 'VALIDATION_ERROR') {
+      return res.status(400).json({ message: error.message });
+    }
+
+    if (error.code === 'INVALID_CREDENTIALS') {
+      return res.status(401).json({ message: error.message });
     }
 
     return next(error);

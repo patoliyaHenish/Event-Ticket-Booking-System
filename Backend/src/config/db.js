@@ -7,7 +7,7 @@ const pool = mysql.createPool({
   queueLimit: 0
 });
 
-(async () => {
+export const connectDatabase = async () => {
   try {
     const connection = await pool.getConnection();
     console.log("Database connected successfully via mysql2");
@@ -15,6 +15,6 @@ const pool = mysql.createPool({
   } catch (error) {
     console.error("Database connection failed:", error);
   }
-})();
+};
 
 export default pool;

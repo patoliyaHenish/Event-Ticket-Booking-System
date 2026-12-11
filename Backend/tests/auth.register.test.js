@@ -26,19 +26,19 @@ test('registerUser inserts a hashed user and returns public fields', async (t) =
 
   const user = await registerUser({
     name: '  Test User ',
-    email: ' TEST@example.com ',
-    password: 'secret123'
+    email: ' test@gmail.com ',
+    password: 'Test@123'
   });
 
   assert.equal(query, 'INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)');
   assert.equal(values[0], 'Test User');
-  assert.equal(values[1], 'test@example.com');
+  assert.equal(values[1], 'test@gmail.com');
   assert.equal(values[3], 'user');
-  assert.equal(await bcrypt.compare('secret123', values[2]), true);
+  assert.equal(await bcrypt.compare('Test@123', values[2]), true);
   assert.deepEqual(user, {
     id: 42,
     name: 'Test User',
-    email: 'test@example.com',
+    email: 'test@gmail.com',
     role: 'user'
   });
 });
@@ -63,8 +63,8 @@ test('register validation normalizes and strips unknown fields', async () => {
   const req = {
     body: {
       name: '  Test User ',
-      email: ' TEST@example.com ',
-      password: 'Secret123',
+      email: ' test@gmail.com ',
+      password: 'Test@123',
       role: 'admin'
     }
   };
@@ -77,8 +77,8 @@ test('register validation normalizes and strips unknown fields', async () => {
   assert.equal(nextCalled, true);
   assert.deepEqual(req.body, {
     name: 'Test User',
-    email: 'test@example.com',
-    password: 'Secret123'
+    email: 'test@gmail.com',
+    password: 'Test@123'
   });
 });
 
