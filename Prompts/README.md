@@ -91,6 +91,13 @@ Project Documentation :-
 - I asked Copilot to fix the profile icon still appearing after logout.
 - Copilot reset the RTK Query API cache after successful logout so profile data is removed immediately.
 - I ran backend tests, frontend tests, build, and lint after the logout changes. All checks passed.
+- I asked Copilot to add admin-only event management CRUD to the backend.
+- Copilot updated `init.sql` with `IF NOT EXISTS` and database checks for non-negative price and seats.
+- Copilot added Yup event validation for required fields, future dates, non-negative price, and non-negative integer seats.
+- Copilot added event service methods for create, list, get, update, and delete operations.
+- Copilot added event controllers and protected `/api/events` routes using authentication and admin-role middleware.
+- Copilot added tests for CRUD services, route endpoints, admin authorization, and validation errors.
+- I ran the complete backend test suite after implementing event management. All 30 tests passed.
 
 ### Reflection on AI Impact
 
@@ -117,6 +124,8 @@ The profile endpoint update showed how AI can separate concerns across service, 
 The profile UI and HTTP-only cookie update showed how AI can connect backend security with frontend behavior. Copilot moved token ownership to the backend, used a shared helper for cookie creation and parsing, and connected the profile API to the navbar. I reviewed the authentication flow and confirmed that backend tests, frontend tests, build, and lint all passed.
 
 The profile page and change-password dialog update showed how AI can turn a backend feature into a complete frontend flow. Copilot created the protected profile route, reusable dialog component, Formik/Yup validation, API mutation, and theme-aware styling. I reviewed the dialog behavior and visual consistency, then validated the frontend with tests, build, and lint.
+
+The event management update showed how AI can implement a complete admin-only CRUD module. Copilot followed the existing controller, service, route, middleware, validation, and test patterns, and added database constraints for event values. I reviewed the authorization checks and API behavior, then validated the implementation with the complete backend test suite.
 
 The final dialog refinement showed how AI can handle precise visual feedback. Copilot matched field sizes, eye-icon alignment, input spacing, button dimensions, theme colors, hover behavior, and the Update action text to the existing login/register design. I reviewed the final result and confirmed that the frontend build and lint passed.
 

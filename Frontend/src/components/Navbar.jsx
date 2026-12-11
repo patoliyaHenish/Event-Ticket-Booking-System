@@ -24,6 +24,7 @@ function Navbar() {
   } = useSettings()
   const profile = profileData?.profile
   const initial = profile?.name?.trim()?.charAt(0).toUpperCase()
+  const isAdmin = profile?.role === 'admin'
 
   return (
     <>
@@ -35,14 +36,33 @@ function Navbar() {
           borderColor: 'var(--color-border)',
         }}
       >
-        <Link
-          className="flex items-center gap-2 text-xl font-bold"
-          to="/"
-          style={{ color: 'var(--color-text)' }}
-        >
-          <Ticket aria-hidden="true" style={{ color: 'var(--color-primary)' }} />
-          Event Tickets
-        </Link>
+        <div className="flex items-center gap-2">
+          <Link
+            className="flex items-center gap-2 text-xl font-bold"
+            to="/"
+            style={{ color: 'var(--color-text)' }}
+          >
+            <Ticket
+              aria-hidden="true"
+              style={{ color: 'var(--color-primary)' }}
+            />
+            Event Tickets
+          </Link>
+          {isAdmin && (
+            <span
+              className="rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wider"
+              style={{
+                backgroundColor:
+                  'color-mix(in srgb, var(--color-accent) 18%, transparent)',
+                color: 'var(--color-accent)',
+                border:
+                  '1px solid color-mix(in srgb, var(--color-accent) 45%, transparent)',
+              }}
+            >
+              Admin
+            </span>
+          )}
+        </div>
         <div className="flex items-center gap-3">
           <Tooltip title="Site settings">
             <IconButton
@@ -54,24 +74,26 @@ function Navbar() {
             </IconButton>
           </Tooltip>
           {initial ? (
-            <Tooltip title={profile.name}>
-              <IconButton
-                component={Link}
-                to="/profile"
-                aria-label={`Open ${profile.name} profile`}
-                sx={{
-                  width: 40,
-                  height: 40,
-                  backgroundColor: 'var(--color-primary)',
-                  color: 'var(--color-white)',
-                  '&:hover': {
-                    backgroundColor: 'var(--color-primary-dark)',
-                  },
-                }}
-              >
-                {initial}
-              </IconButton>
-            </Tooltip>
+            <div className="flex items-center gap-2">
+              <Tooltip title={profile.name}>
+                <IconButton
+                  component={Link}
+                  to="/profile"
+                  aria-label={`Open ${profile.name} profile`}
+                  sx={{
+                    width: 40,
+                    height: 40,
+                    backgroundColor: 'var(--color-primary)',
+                    color: 'var(--color-white)',
+                    '&:hover': {
+                      backgroundColor: 'var(--color-primary-dark)',
+                    },
+                  }}
+                >
+                  {initial}
+                </IconButton>
+              </Tooltip>
+            </div>
           ) : (
             <>
               <Button
