@@ -1,0 +1,24 @@
+import { registerUser } from '../services/auth.service.js';
+
+export const register = async (req, res, next) => {
+  try {
+    const user = await registerUser(req.body);
+
+    return res.status(201).json({
+      message: 'User registered successfully.',
+      user
+    });
+  } catch (error) {
+    if (error.code === 'VALIDATION_ERROR') {
+      return res.status(400).json({ message: error.message });
+    }
+
+    if (error.code === 'USER_EXISTS') {
+      return res.status(409).json({ message: error.message });
+    }
+
+    return next(error);
+  }
+};
+
+export default register;

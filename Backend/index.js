@@ -2,8 +2,8 @@ import "dotenv/config";
 import express from "express";
 
 import cors from "cors";
-import pool from "./config/db.js";
-import routes from "./routes/index.js";
+import pool from "./src/config/db.js";
+import routes from "./src/routes/index.js";
 
 const app = express();
 
