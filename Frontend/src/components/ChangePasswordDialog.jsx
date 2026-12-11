@@ -19,6 +19,10 @@ import { useSettings } from '../context/settings'
 
 const fieldStyles = {
   mb: 2.5,
+  width: '100%',
+  '& .MuiInputBase-root': {
+    height: 56,
+  },
   '& .MuiInputBase-input': {
     color: 'var(--color-text)',
   },
@@ -43,6 +47,8 @@ const fieldStyles = {
   },
   '& .MuiFormHelperText-root': {
     color: 'var(--color-error)',
+    minHeight: 20,
+    marginTop: '4px',
   },
 }
 
@@ -141,7 +147,6 @@ function ChangePasswordDialog({ open, onClose }) {
       </DialogTitle>
       <form onSubmit={formik.handleSubmit} noValidate>
         <DialogContent
-          className="space-y-5"
           sx={{
             px: 3,
             py: 3,
@@ -150,6 +155,7 @@ function ChangePasswordDialog({ open, onClose }) {
         >
           <TextField
             fullWidth
+            className="w-full"
             id="currentPassword"
             name="currentPassword"
             label="Current password"
@@ -195,6 +201,7 @@ function ChangePasswordDialog({ open, onClose }) {
           />
           <TextField
             fullWidth
+            className="w-full"
             id="newPassword"
             name="newPassword"
             label="New password"
@@ -264,6 +271,9 @@ function ChangePasswordDialog({ open, onClose }) {
             disabled={changeState.isLoading}
             sx={{
               borderRadius: '6px',
+              minHeight: 48,
+              px: 3,
+              py: 1.5,
               backgroundColor:
                 theme === 'dark'
                   ? 'var(--color-primary-dark)'
@@ -283,7 +293,7 @@ function ChangePasswordDialog({ open, onClose }) {
               },
             }}
           >
-            {changeState.isLoading ? 'Changing...' : 'Change password'}
+            {changeState.isLoading ? 'Updating...' : 'Update'}
           </Button>
         </DialogActions>
       </form>

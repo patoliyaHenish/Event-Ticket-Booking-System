@@ -78,6 +78,12 @@ Project Documentation :-
 - I asked Copilot to match the Change Password button and dialog styling to the login form.
 - Copilot applied theme-aware CSS variables, login-style input spacing, borders, focus states, button colors, and dark-mode behavior.
 - I ran frontend tests, build, and lint after the profile dialog changes. All checks passed.
+- I asked Copilot to make the dialog fields identical in size and align the eye icons consistently.
+- Copilot added fixed input height, full-width fields, reserved helper-text height, and matching eye-icon positions.
+- I asked Copilot to make the Change Password submit button match the register button.
+- Copilot aligned the button radius, height, padding, theme-aware colors, hover behavior, and disabled styling.
+- I asked Copilot to rename the submit action to `Update`.
+- Copilot changed the button text to `Update` and its loading text to `Updating...`.
 
 ### Reflection on AI Impact
 
@@ -104,3 +110,5 @@ The profile endpoint update showed how AI can separate concerns across service, 
 The profile UI and HTTP-only cookie update showed how AI can connect backend security with frontend behavior. Copilot moved token ownership to the backend, used a shared helper for cookie creation and parsing, and connected the profile API to the navbar. I reviewed the authentication flow and confirmed that backend tests, frontend tests, build, and lint all passed.
 
 The profile page and change-password dialog update showed how AI can turn a backend feature into a complete frontend flow. Copilot created the protected profile route, reusable dialog component, Formik/Yup validation, API mutation, and theme-aware styling. I reviewed the dialog behavior and visual consistency, then validated the frontend with tests, build, and lint.
+
+The final dialog refinement showed how AI can handle precise visual feedback. Copilot matched field sizes, eye-icon alignment, input spacing, button dimensions, theme colors, hover behavior, and the Update action text to the existing login/register design. I reviewed the final result and confirmed that the frontend build and lint passed.
