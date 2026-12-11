@@ -96,24 +96,45 @@ function CustomCursor() {
           transition: 'width 160ms ease, height 160ms ease',
         }}
       >
-        <path
-          d="M4 3.5 27.5 18l-10.2 1.9-5.1 8.6L4 3.5Z"
-          fill="var(--color-surface)"
-          stroke="var(--color-primary-dark)"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <path
-          d="m8.3 8.3 12.9 8.3-6.7 1.2-3.2 5.4-3-15Z"
-          fill="var(--color-primary-light)"
-        />
-        <path
-          d="m17.3 19.9 3.7 6.4"
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
+        {isPointer ? (
+          <>
+            <path
+              d="M10.5 14V5.5a2 2 0 0 1 4 0v6.8-4.1a2 2 0 0 1 4 0v4.7-2.6a2 2 0 0 1 4 0v5.1c0 6.2-3.8 9.6-9.2 9.6-3.2 0-5.3-1.4-7.2-3.7l-3.4-4.2a2.2 2.2 0 0 1 3.2-3l4.6 4.1V14Z"
+              fill="var(--color-surface)"
+              stroke="var(--color-primary-dark)"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M14.5 12.3V5.5M18.5 12.4V8.2M22.5 14.4v-4"
+              fill="none"
+              stroke="var(--color-primary-light)"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+          </>
+        ) : (
+          <>
+            <path
+              d="M4 3.5 27.5 18l-10.2 1.9-5.1 8.6L4 3.5Z"
+              fill="var(--color-surface)"
+              stroke="var(--color-primary-dark)"
+              strokeWidth="2"
+              strokeLinejoin="round"
+            />
+            <path
+              d="m8.3 8.3 12.9 8.3-6.7 1.2-3.2 5.4-3-15Z"
+              fill="var(--color-primary-light)"
+            />
+            <path
+              d="m17.3 19.9 3.7 6.4"
+              fill="none"
+              stroke="var(--color-accent)"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+          </>
+        )}
       </svg>
     </div>
   )

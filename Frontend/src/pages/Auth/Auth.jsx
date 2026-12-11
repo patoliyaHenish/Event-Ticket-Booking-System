@@ -15,13 +15,17 @@ import {
 import { useFormik } from 'formik'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
+import { Link } from 'react-router-dom'
 import * as yup from 'yup'
 
-import { useRegisterMutation } from '../api/authApi'
-import registerBackground from '../assets/register-bg.mp4'
-import { useSettings } from '../context/settings'
+import {
+  useLoginMutation,
+  useRegisterMutation,
+} from '../../api/authApi'
+import registerBackground from '../../assets/register-bg.mp4'
+import { useSettings } from '../../context/settings'
 
-const validationSchema = yup.object({
+const registerSchema = yup.object({
   name: yup
     .string()
     .trim()
@@ -44,6 +48,15 @@ const validationSchema = yup.object({
       /[0-9]/,
       'Password must contain at least one number.',
     ),
+})
+
+const loginSchema = yup.object({
+  email: yup
+    .string()
+    .trim()
+    .email('Enter a valid email address.')
+    .required('Email is required.'),
+  password: yup.string().required('Password is required.'),
 })
 
 const getFieldStyles = () => ({
@@ -72,10 +85,15 @@ const getFieldStyles = () => ({
   },
 })
 
-function Register() {
+function Auth({ mode = 'register' }) {
+  const isLogin = mode === 'login'
   const { theme } = useSettings()
   const [showPassword, setShowPassword] = useState(false)
-  const [registerUser, { isLoading, reset }] = useRegisterMutation()
+  const [registerUser, registerState] = useRegisterMutation()
+  const [loginUser, loginState] = useLoginMutation()
+  const isLoading = isLogin
+    ? loginState.isLoading
+    : registerState.isLoading
 
   const formik = useFormik({
     initialValues: {
@@ -83,19 +101,36 @@ function Register() {
       email: '',
       password: '',
     },
-    validationSchema,
+    validationSchema: isLogin ? loginSchema : registerSchema,
+    enableReinitialize: true,
     onSubmit: async (values, { resetForm }) => {
       try {
-        const result = await registerUser(values).unwrap()
-        toast.success(result.message || 'Registration successful.')
+        const payload = isLogin
+          ? { email: values.email, password: values.password }
+          : values
+        const result = isLogin
+          ? await loginUser(payload).unwrap()
+          : await registerUser(payload).unwrap()
+
+        if (isLogin && result.token) {
+          localStorage.setItem('token', result.token)
+        }
+
+        toast.success(
+          result.message ||
+            (isLogin ? 'Login successful.' : 'Registration successful.'),
+        )
         resetForm()
       } catch (requestError) {
         toast.error(
           requestError.data?.message ||
-            'Unable to register. Please try again.',
+            (isLogin
+              ? 'Unable to login. Please try again.'
+              : 'Unable to register. Please try again.'),
         )
       } finally {
-        reset()
+        registerState.reset()
+        loginState.reset()
       }
     },
   })
@@ -140,58 +175,62 @@ function Register() {
                 color: 'var(--color-primary)',
               }}
             >
-              Join Event Tickets
+              {isLogin ? 'Welcome back' : 'Join Event Tickets'}
             </span>
             <h1
               className="text-3xl font-bold sm:text-4xl"
               style={{ color: 'var(--color-text)' }}
             >
-              Create your account
+              {isLogin ? 'Login to your account' : 'Create your account'}
             </h1>
             <p
               className="mt-2 text-sm"
               style={{ color: 'var(--color-muted)' }}
             >
-              Register to discover and book event tickets.
+              {isLogin
+                ? 'Login to manage and book event tickets.'
+                : 'Register to discover and book event tickets.'}
             </p>
           </div>
 
           <div className="flex flex-col">
-            <TextField
-              fullWidth
-              id="name"
-              name="name"
-              label={
-                <span>
-                  Full name{' '}
-                  <span style={{ color: 'var(--color-error)' }}>*</span>
-                </span>
-              }
-              value={formik.values.name}
-              onChange={formik.handleChange}
-              onBlur={formik.handleBlur}
-              error={
-                formik.submitCount > 0 && Boolean(formik.errors.name)
-              }
-              helperText={
-                formik.submitCount > 0 ? formik.errors.name : ''
-              }
-              autoComplete="name"
-              sx={getFieldStyles()}
-              slotProps={{
-                input: {
-                  startAdornment: (
-                    <InputAdornment position="start">
-                      <UserRound
-                        aria-hidden="true"
-                        size={20}
-                        style={{ color: 'var(--color-muted)' }}
-                      />
-                    </InputAdornment>
-                  ),
-                },
-              }}
-            />
+            {!isLogin && (
+              <TextField
+                fullWidth
+                id="name"
+                name="name"
+                label={
+                  <span>
+                    Full name{' '}
+                    <span style={{ color: 'var(--color-error)' }}>*</span>
+                  </span>
+                }
+                value={formik.values.name}
+                onChange={formik.handleChange}
+                onBlur={formik.handleBlur}
+                error={
+                  formik.submitCount > 0 && Boolean(formik.errors.name)
+                }
+                helperText={
+                  formik.submitCount > 0 ? formik.errors.name : ''
+                }
+                autoComplete="name"
+                sx={getFieldStyles()}
+                slotProps={{
+                  input: {
+                    startAdornment: (
+                      <InputAdornment position="start">
+                        <UserRound
+                          aria-hidden="true"
+                          size={20}
+                          style={{ color: 'var(--color-muted)' }}
+                        />
+                      </InputAdornment>
+                    ),
+                  },
+                }}
+              />
+            )}
 
             <TextField
               fullWidth
@@ -251,7 +290,9 @@ function Register() {
               helperText={
                 formik.submitCount > 0 ? formik.errors.password : ''
               }
-              autoComplete="new-password"
+              autoComplete={
+                isLogin ? 'current-password' : 'new-password'
+              }
               sx={getFieldStyles()}
               slotProps={{
                 input: {
@@ -297,7 +338,7 @@ function Register() {
                   theme === 'dark'
                     ? 'var(--color-primary-dark)'
                     : 'var(--color-primary)',
-                color: '#FFFFFF',
+                color: 'var(--color-white)',
                 boxShadow: 'none',
                 '&:hover': {
                   backgroundColor:
@@ -311,12 +352,32 @@ function Register() {
               {isLoading ? (
                 <>
                   <CircularProgress color="inherit" size={20} />
-                  <span className="ml-2">Creating account...</span>
+                  <span className="ml-2">
+                    {isLogin ? 'Logging in...' : 'Creating account...'}
+                  </span>
                 </>
+              ) : isLogin ? (
+                'Login'
               ) : (
                 'Create account'
               )}
             </Button>
+
+            <p
+              className="mt-5 text-center text-sm"
+              style={{ color: 'var(--color-muted)' }}
+            >
+              {isLogin
+                ? 'New to Event Tickets? '
+                : 'Already have an account? '}
+              <Link
+                to={isLogin ? '/register' : '/login'}
+                className="cursor-pointer font-semibold underline-offset-4 hover:underline"
+                style={{ color: 'var(--color-primary)' }}
+              >
+                {isLogin ? 'Create account' : 'Login'}
+              </Link>
+            </p>
           </div>
         </form>
       </div>
@@ -324,4 +385,4 @@ function Register() {
   )
 }
 
-export default Register
+export default Auth

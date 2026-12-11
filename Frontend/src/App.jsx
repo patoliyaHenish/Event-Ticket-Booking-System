@@ -3,7 +3,7 @@ import { Toaster } from 'react-hot-toast'
 
 import CustomCursor from './components/CustomCursor'
 import Layout from './layout/Layout'
-import Register from './pages/Register'
+import Auth from './pages/Auth/Auth'
 
 function App() {
   return (
@@ -23,7 +23,8 @@ function App() {
                 </h1>
               }
             />
-            <Route path="/register" element={<Register />} />
+            <Route path="/register" element={<Auth mode="register" />} />
+            <Route path="/login" element={<Auth mode="login" />} />
           </Route>
         </Routes>
       </BrowserRouter>

@@ -49,6 +49,14 @@ Project Documentation :-
 - The error was caused by `db.js` automatically opening a database connection whenever the module was imported, including during tests.
 - Copilot moved the connection check into a `connectDatabase()` function and called it only from `index.js`, so tests no longer connect to the database.
 - I ran the complete backend test suite again. All 11 tests passed without the database connection error.
+- I asked Copilot to combine login and registration into one shared `Auth.jsx` page inside the `pages/Auth` folder.
+- Copilot renamed the registration page to `Auth.jsx`, reused the same form design for both modes, and added login/register route handling.
+- Copilot added the login RTK Query mutation, stored the JWT token after successful login, and reused Formik/Yup validation for both modes.
+- I asked Copilot to update the navbar from a Register button to a Login button.
+- Copilot hid the Login button on mobile screens and showed only the profile icon; the Login button remains visible on tablet and desktop.
+- Copilot added navigation links below the form action so users can move from Login to Register and from Register to Login.
+- I asked Copilot to add hover underline and pointer cursor behavior to the navigation links.
+- I used Copilot to run frontend tests, build, and lint checks after the shared Auth page changes. All checks passed.
 
 ### Reflection on AI Impact
 
@@ -67,3 +75,5 @@ The backend validation update also showed the benefit of using AI for a focused 
 I still reviewed every AI-generated change and tested the important behavior myself. AI accelerated implementation and design iteration, but I remained responsible for checking the final output, deciding which changes matched the request, and ensuring the frontend stayed usable on desktop and mobile.
 
 The login and database troubleshooting work demonstrated how AI can diagnose errors from command output. Copilot traced the connection error to the eager database connection in `db.js`, separated startup connection logic from module imports, and preserved production startup behavior. I reviewed the change and confirmed that the complete backend test suite passed cleanly.
+
+The shared Auth page update showed how AI can consolidate similar frontend flows without duplicating the design. Copilot reused the registration layout for login, added mode-specific validation and API calls, and updated responsive navbar behavior. On mobile, the Login button is hidden and only the profile icon is shown. I reviewed the route, form, and mobile layout, then validated the frontend with tests, build, and lint.

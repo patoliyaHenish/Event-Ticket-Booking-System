@@ -6,7 +6,7 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material'
-import { Settings, Ticket, X } from 'lucide-react'
+import { Settings, Ticket, UserRound, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
@@ -51,9 +51,10 @@ function Navbar() {
           </Tooltip>
           <Button
             component={Link}
-            to="/register"
+            to="/login"
             variant="contained"
             sx={{
+              display: { xs: 'none', sm: 'inline-flex' },
               backgroundColor:
                 theme === 'dark'
                   ? 'var(--color-primary-dark)'
@@ -69,8 +70,19 @@ function Navbar() {
               },
             }}
           >
-            Register
+            Login
           </Button>
+          <IconButton
+            component={Link}
+            to="/login"
+            aria-label="Login"
+            sx={{
+              display: { xs: 'inline-flex', sm: 'none' },
+            }}
+            style={{ color: 'var(--color-text)' }}
+          >
+            <UserRound />
+          </IconButton>
         </div>
       </nav>
 
