@@ -11,6 +11,14 @@ export const setAuthTokenCookie = (res, token) => {
   });
 };
 
+export const clearAuthTokenCookie = (res) => {
+  res.clearCookie(AUTH_TOKEN_COOKIE, {
+    httpOnly: true,
+    sameSite: 'strict',
+    secure: process.env.NODE_ENV === 'production'
+  });
+};
+
 export const getAuthTokenCookie = (cookieHeader = '') => {
   const cookies = cookieHeader.split(';');
   const tokenCookie = cookies.find((cookie) =>

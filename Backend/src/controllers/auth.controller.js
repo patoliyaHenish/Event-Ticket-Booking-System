@@ -1,5 +1,12 @@
-import { loginUser, registerUser } from '../services/auth.service.js';
-import { setAuthTokenCookie } from '../utils/helper.js';
+import {
+  loginUser,
+  logoutUser,
+  registerUser
+} from '../services/auth.service.js';
+import {
+  clearAuthTokenCookie,
+  setAuthTokenCookie
+} from '../utils/helper.js';
 
 export const register = async (req, res, next) => {
   try {
@@ -18,6 +25,17 @@ export const register = async (req, res, next) => {
       return res.status(409).json({ message: error.message });
     }
 
+    return next(error);
+  }
+};
+
+export const logout = async (_req, res, next) => {
+  try {
+    const result = logoutUser();
+    clearAuthTokenCookie(res);
+
+    return res.status(200).json(result);
+  } catch (error) {
     return next(error);
   }
 };

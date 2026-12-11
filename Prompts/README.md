@@ -84,6 +84,13 @@ Project Documentation :-
 - Copilot aligned the button radius, height, padding, theme-aware colors, hover behavior, and disabled styling.
 - I asked Copilot to rename the submit action to `Update`.
 - Copilot changed the button text to `Update` and its loading text to `Updating...`.
+- I asked Copilot to create a logout API and implement it in the frontend.
+- Copilot added a logout service, controller, protected `POST /api/auth/logout` route, and tests.
+- Copilot added a logout RTK Query mutation and a Logout button to the profile page.
+- The frontend calls the logout API, shows success/error feedback, and redirects to the login page.
+- I asked Copilot to fix the profile icon still appearing after logout.
+- Copilot reset the RTK Query API cache after successful logout so profile data is removed immediately.
+- I ran backend tests, frontend tests, build, and lint after the logout changes. All checks passed.
 
 ### Reflection on AI Impact
 
@@ -112,3 +119,5 @@ The profile UI and HTTP-only cookie update showed how AI can connect backend sec
 The profile page and change-password dialog update showed how AI can turn a backend feature into a complete frontend flow. Copilot created the protected profile route, reusable dialog component, Formik/Yup validation, API mutation, and theme-aware styling. I reviewed the dialog behavior and visual consistency, then validated the frontend with tests, build, and lint.
 
 The final dialog refinement showed how AI can handle precise visual feedback. Copilot matched field sizes, eye-icon alignment, input spacing, button dimensions, theme colors, hover behavior, and the Update action text to the existing login/register design. I reviewed the final result and confirmed that the frontend build and lint passed.
+
+The logout update showed how AI can complete an authentication flow across backend and frontend. Copilot created the protected logout endpoint, cleared the HTTP-only auth cookie, added frontend mutation and feedback, and reset cached profile data. I reviewed the logout behavior and confirmed that the profile icon disappears immediately and the user is redirected to login.

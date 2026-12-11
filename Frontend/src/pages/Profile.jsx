@@ -3,17 +3,26 @@ import {
   Button,
   Typography,
 } from '@mui/material'
-import { KeyRound, Mail } from 'lucide-react'
+import { KeyRound, LogOut, Mail } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import toast from 'react-hot-toast'
+import { Link, useNavigate } from 'react-router-dom'
 
 import ChangePasswordDialog from '../components/ChangePasswordDialog'
 import { useSettings } from '../context/settings'
-import { useProfileQuery } from '../api/authApi'
+import {
+  useLogoutMutation,
+  useProfileQuery,
+} from '../api/authApi'
+import { baseApi } from '../api/baseApi'
+import { useDispatch } from 'react-redux'
 
 function Profile() {
   const { theme } = useSettings()
   const { data, isLoading, isError } = useProfileQuery()
+  const [logout, logoutState] = useLogoutMutation()
+  const dispatch = useDispatch()
+  const navigate = useNavigate()
   const [dialogOpen, setDialogOpen] = useState(false)
   const profile = data?.profile
 
@@ -47,6 +56,20 @@ function Profile() {
   }
 
   const initial = profile.name.trim().charAt(0).toUpperCase()
+
+  const handleLogout = async () => {
+    try {
+      const result = await logout().unwrap()
+      dispatch(baseApi.util.resetApiState())
+      toast.success(result.message || 'Logout successful.')
+      navigate('/login', { replace: true })
+    } catch (requestError) {
+      toast.error(
+        requestError.data?.message ||
+          'Unable to logout. Please try again.',
+      )
+    }
+  }
 
   return (
     <section className="flex justify-center">
@@ -108,6 +131,24 @@ function Profile() {
             }}
           >
             Change password
+          </Button>
+          <Button
+            variant="outlined"
+            startIcon={<LogOut size={18} />}
+            onClick={handleLogout}
+            disabled={logoutState.isLoading}
+            sx={{
+              mt: 2,
+              borderColor: 'var(--color-error)',
+              color: 'var(--color-error)',
+              '&:hover': {
+                borderColor: 'var(--color-error)',
+                backgroundColor:
+                  'color-mix(in srgb, var(--color-error) 10%, transparent)',
+              },
+            }}
+          >
+            {logoutState.isLoading ? 'Logging out...' : 'Logout'}
           </Button>
         </div>
       </div>

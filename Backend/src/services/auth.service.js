@@ -94,4 +94,8 @@ export const loginUser = async ({ email, password }) => {
   };
 };
 
+export const logoutUser = () => ({
+  message: 'Logout successful.'
+});
+
 export default registerUser;

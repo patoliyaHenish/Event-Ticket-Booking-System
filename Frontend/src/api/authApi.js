@@ -18,6 +18,13 @@ export const authApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Auth'],
     }),
+    logout: builder.mutation({
+      query: () => ({
+        url: '/auth/logout',
+        method: 'POST',
+      }),
+      invalidatesTags: ['Auth'],
+    }),
     profile: builder.query({
       query: () => '/profile',
       providesTags: ['Auth'],
@@ -35,6 +42,7 @@ export const authApi = baseApi.injectEndpoints({
 
 export const {
   useLoginMutation,
+  useLogoutMutation,
   useChangePasswordMutation,
   useProfileQuery,
   useRegisterMutation,
