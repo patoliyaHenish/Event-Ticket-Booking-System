@@ -6,14 +6,18 @@ import {
   Tooltip,
   Typography,
 } from '@mui/material'
-import { Settings, Ticket, UserRound, X } from 'lucide-react'
+import { Menu, Settings, Ticket, UserRound, X } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
 import { useProfileQuery } from '../api/authApi'
 import { useSettings } from '../context/settings'
 
-function Navbar() {
+function Navbar({
+  adminMenuOpen,
+  onAdminMenuOpen,
+  onAdminMenuClose,
+}) {
   const [settingsOpen, setSettingsOpen] = useState(false)
   const { data: profileData } = useProfileQuery()
   const {
@@ -34,13 +38,36 @@ function Navbar() {
         style={{
           backgroundColor: 'var(--color-surface)',
           borderColor: 'var(--color-border)',
+          position: 'relative',
+          zIndex: 1400,
         }}
       >
         <div className="flex items-center gap-2">
+          {isAdmin && (
+            <IconButton
+              type="button"
+              aria-label={
+                adminMenuOpen ? 'Close admin menu' : 'Open admin menu'
+              }
+              onClick={
+                adminMenuOpen
+                  ? () => onAdminMenuClose()
+                  : () => onAdminMenuOpen()
+              }
+              sx={{ display: { xs: 'inline-flex', lg: 'none' } }}
+              style={{ color: 'var(--color-text)' }}
+            >
+              {adminMenuOpen ? <X /> : <Menu />}
+            </IconButton>
+          )}
           <Link
-            className="flex items-center gap-2 text-xl font-bold"
             to="/"
             style={{ color: 'var(--color-text)' }}
+            className={
+              isAdmin
+                ? 'hidden items-center gap-2 text-xl font-bold sm:flex'
+                : 'flex items-center gap-2 text-xl font-bold'
+            }
           >
             <Ticket
               aria-hidden="true"
@@ -139,6 +166,15 @@ function Navbar() {
         anchor="right"
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
+        sx={{
+          '& .MuiDrawer-paper': {
+            top: '73px',
+            height: 'calc(100% - 73px)',
+          },
+          '& .MuiBackdrop-root': {
+            top: '73px',
+          },
+        }}
         PaperProps={{
           sx: {
             width: { xs: '100%', sm: 380 },
