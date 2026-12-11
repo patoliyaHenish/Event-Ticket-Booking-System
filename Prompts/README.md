@@ -70,6 +70,14 @@ Project Documentation :-
 - Copilot updated the login controller to set `auth_token`, removed token handling from the frontend cookie utility, and made authentication read the cookie.
 - Copilot added shared `setAuthTokenCookie()` and `getAuthTokenCookie()` helpers in `helper.js` for consistent cookie creation and parsing.
 - I ran both backend and frontend validation after the cookie changes. All 16 backend tests passed, and frontend tests, build, and lint passed.
+- I asked Copilot to create a profile page and open it when the logged-in profile icon is clicked.
+- Copilot added a protected `/profile` route and a profile page showing the user's avatar, name, and email.
+- I asked Copilot to add a Change Password option to the profile page.
+- Copilot created a reusable `ChangePasswordDialog` component with Formik/Yup validation, password visibility controls, API mutation, and toast feedback.
+- Copilot connected the dialog to `PUT /api/profile/change-password` and added current-password verification and password hashing on the backend.
+- I asked Copilot to match the Change Password button and dialog styling to the login form.
+- Copilot applied theme-aware CSS variables, login-style input spacing, borders, focus states, button colors, and dark-mode behavior.
+- I ran frontend tests, build, and lint after the profile dialog changes. All checks passed.
 
 ### Reflection on AI Impact
 
@@ -94,3 +102,5 @@ The shared Auth page update showed how AI can consolidate similar frontend flows
 The profile endpoint update showed how AI can separate concerns across service, controller, route, middleware, and test layers. Copilot moved JWT authentication out of the generic helper file into a dedicated middleware, added profile data retrieval, and kept the route protected. I reviewed the middleware behavior and validated the complete backend test suite.
 
 The profile UI and HTTP-only cookie update showed how AI can connect backend security with frontend behavior. Copilot moved token ownership to the backend, used a shared helper for cookie creation and parsing, and connected the profile API to the navbar. I reviewed the authentication flow and confirmed that backend tests, frontend tests, build, and lint all passed.
+
+The profile page and change-password dialog update showed how AI can turn a backend feature into a complete frontend flow. Copilot created the protected profile route, reusable dialog component, Formik/Yup validation, API mutation, and theme-aware styling. I reviewed the dialog behavior and visual consistency, then validated the frontend with tests, build, and lint.

@@ -56,6 +56,8 @@ function Navbar() {
           {initial ? (
             <Tooltip title={profile.name}>
               <IconButton
+                component={Link}
+                to="/profile"
                 aria-label={`Open ${profile.name} profile`}
                 sx={{
                   width: 40,

@@ -10,6 +10,7 @@ import CustomCursor from './components/CustomCursor'
 import { useProfileQuery } from './api/authApi'
 import Layout from './layout/Layout'
 import Auth from './pages/Auth/Auth'
+import Profile from './pages/Profile'
 
 function AuthRoute({ children }) {
   const { data: profileData, isLoading } = useProfileQuery()
@@ -17,6 +18,18 @@ function AuthRoute({ children }) {
   if (isLoading) return null
 
   return profileData?.profile ? <Navigate to="/" replace /> : children
+}
+
+function ProfileRoute() {
+  const { data: profileData, isLoading } = useProfileQuery()
+
+  if (isLoading) return null
+
+  return profileData?.profile ? (
+    <Profile />
+  ) : (
+    <Navigate to="/login" replace />
+  )
 }
 
 function App() {
@@ -52,6 +65,10 @@ function App() {
                   <Auth mode="login" />
                 </AuthRoute>
               }
+            />
+            <Route
+              path="/profile"
+              element={<ProfileRoute />}
             />
           </Route>
         </Routes>

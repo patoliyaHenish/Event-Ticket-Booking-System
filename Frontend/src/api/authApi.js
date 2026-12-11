@@ -22,11 +22,20 @@ export const authApi = baseApi.injectEndpoints({
       query: () => '/profile',
       providesTags: ['Auth'],
     }),
+    changePassword: builder.mutation({
+      query: (passwords) => ({
+        url: '/profile/change-password',
+        method: 'PUT',
+        body: passwords,
+      }),
+      invalidatesTags: ['Auth'],
+    }),
   }),
 })
 
 export const {
   useLoginMutation,
+  useChangePasswordMutation,
   useProfileQuery,
   useRegisterMutation,
 } = authApi
