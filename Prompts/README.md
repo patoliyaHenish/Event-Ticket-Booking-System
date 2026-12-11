@@ -107,6 +107,17 @@ Project Documentation :-
 - I asked Copilot to fix the settings drawer header being hidden behind the navbar.
 - Copilot positioned the settings drawer and backdrop below the 73px navbar.
 - I ran frontend build and lint checks after the admin navigation changes. All checks passed.
+- I asked Copilot to implement the complete Event Management module according to the Incubyte Software Craftsperson assessment requirements.
+- The requested module includes clean controller, service, repository, route, validator, middleware, unit test, and integration test separation.
+- Copilot was asked to inspect the complete backend structure, existing JWT authentication, database configuration, validation, error handling, testing conventions, and module type before changing code.
+- The requested event APIs include admin-only create, update, delete, and add-seats operations.
+- Public APIs must return upcoming events with pagination, search, filtering, and event-by-ID lookup.
+- The event module must use parameterized SQL queries and consistent response structures.
+- Validation requirements include unique event codes, future event dates, non-negative ticket prices, and non-negative integer seats.
+- Update logic must prevent available seats from dropping below already booked tickets.
+- Delete logic must protect historical booking records and return an appropriate error when bookings exist.
+- The add-seats endpoint must increment existing available seats with a positive integer quantity.
+- I asked Copilot to preserve existing authentication behavior and derive admin authorization from the verified JWT role instead of request-body values.
 
 ### Reflection on AI Impact
 
@@ -141,3 +152,5 @@ The final dialog refinement showed how AI can handle precise visual feedback. Co
 The logout update showed how AI can complete an authentication flow across backend and frontend. Copilot created the protected logout endpoint, cleared the HTTP-only auth cookie, added frontend mutation and feedback, and reset cached profile data. I reviewed the logout behavior and confirmed that the profile icon disappears immediately and the user is redirected to login.
 
 The admin navigation update showed how AI can adapt one navigation system across desktop, tablet, and mobile layouts. Copilot reused the same admin menu content in the desktop sidebar and mobile drawer, kept the drawer aligned below the navbar, and fixed settings drawer positioning. I reviewed responsive behavior and validated the frontend build and lint.
+
+The Event Management assessment update showed how AI can be used for a larger backend task with explicit security and architecture requirements. I asked Copilot to inspect the existing project first, reuse the JWT authentication and database patterns, separate repository/service/controller responsibilities, and cover public and admin-only operations. This helped me define the expected behavior clearly before implementation, including pagination, filtering, booking-safe deletion, seat updates, and authorization based only on the verified JWT role.

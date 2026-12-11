@@ -32,27 +32,37 @@ export const getAuthTokenCookie = (cookieHeader = '') => {
     : null;
 };
 
-export const validateRequest = (schema) => async (req, res, next) => {
-  try {
-    req.body = await schema.validate(req.body, {
-      abortEarly: false,
-      stripUnknown: true
-    });
+export const validateRequest =
+  (schema, source = 'body') => async (req, res, next) => {
+    try {
+      const value = source === 'body' ? req.body : req[source];
+      const validated = await schema.validate(value, {
+        abortEarly: false,
+        stripUnknown: true
+      });
 
-    return next();
-  } catch (error) {
-    if (!(error instanceof ValidationError)) {
-      return next(error);
+      if (source === 'body') {
+        req.body = validated;
+      } else if (source === 'query') {
+        req.validatedQuery = validated;
+      } else if (source === 'params') {
+        req.validatedParams = validated;
+      }
+
+      return next();
+    } catch (error) {
+      if (!(error instanceof ValidationError)) {
+        return next(error);
+      }
+
+      return res.status(400).json({
+        message: 'Validation failed.',
+        errors: error.inner.map(({ path, message }) => ({
+          field: path,
+          message
+        }))
+      });
     }
-
-    return res.status(400).json({
-      message: 'Validation failed.',
-      errors: error.inner.map(({ path, message }) => ({
-        field: path,
-        message
-      }))
-    });
-  }
-};
+  };
 
 export default validateRequest;

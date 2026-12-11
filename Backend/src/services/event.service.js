@@ -1,7 +1,8 @@
-import pool from '../config/db.js';
+import eventRepository from '../repositories/event.repository.js';
 
 const EVENT_NOT_FOUND = 'EVENT_NOT_FOUND';
-const EVENT_CODE_EXISTS = 'EVENT_CODE_EXISTS';
+const EVENT_HAS_BOOKINGS = 'EVENT_HAS_BOOKINGS';
+const SEATS_BELOW_BOOKED = 'SEATS_BELOW_BOOKED';
 
 const createError = (code, message) => {
   const error = new Error(message);
@@ -9,113 +10,96 @@ const createError = (code, message) => {
   return error;
 };
 
-const eventFields = [
-  'id',
-  'event_code',
-  'name',
-  'venue',
-  'category',
-  'event_date',
-  'ticket_price',
-  'seats_available',
-  'created_at',
-  'updated_at'
-];
+export const createEventService = (repository) => ({
+  createEvent: async (event) => repository.createEvent(event),
 
-export const createEvent = async (event) => {
-  try {
-    const [result] = await pool.execute(
-      'INSERT INTO events (event_code, name, venue, category, event_date, ticket_price, seats_available) VALUES (?, ?, ?, ?, ?, ?, ?)',
-      [
-        event.event_code,
-        event.name,
-        event.venue,
-        event.category,
-        event.event_date,
-        event.ticket_price,
-        event.seats_available
-      ]
-    );
+  listUpcomingEvents: async (filters) => {
+    const [events, total] = await Promise.all([
+      repository.findUpcomingEvents(filters),
+      repository.countUpcomingEvents(filters)
+    ]);
 
-    return getEventById(result.insertId);
-  } catch (error) {
-    if (error.code === 'ER_DUP_ENTRY') {
-      throw createError(
-        EVENT_CODE_EXISTS,
-        'An event with this event code already exists.'
-      );
-    }
+    return {
+      events,
+      pagination: {
+        page: filters.page,
+        limit: filters.limit,
+        total,
+        totalPages: Math.ceil(total / filters.limit)
+      }
+    };
+  },
 
-    throw error;
-  }
-};
+  getEventById: async (eventId) => {
+    const event = await repository.findEventById(eventId);
 
-export const getEvents = async () => {
-  const [events] = await pool.execute(
-    `SELECT ${eventFields.join(', ')} FROM events ORDER BY event_date ASC`
-  );
-
-  return events;
-};
-
-export const getEventById = async (eventId) => {
-  const [events] = await pool.execute(
-    `SELECT ${eventFields.join(', ')} FROM events WHERE id = ? LIMIT 1`,
-    [eventId]
-  );
-
-  const event = events[0];
-  if (!event) {
-    throw createError(EVENT_NOT_FOUND, 'Event not found.');
-  }
-
-  return event;
-};
-
-export const updateEvent = async (eventId, event) => {
-  try {
-    const [result] = await pool.execute(
-      'UPDATE events SET event_code = ?, name = ?, venue = ?, category = ?, event_date = ?, ticket_price = ?, seats_available = ? WHERE id = ?',
-      [
-        event.event_code,
-        event.name,
-        event.venue,
-        event.category,
-        event.event_date,
-        event.ticket_price,
-        event.seats_available,
-        eventId
-      ]
-    );
-
-    if (result.affectedRows === 0) {
+    if (!event) {
       throw createError(EVENT_NOT_FOUND, 'Event not found.');
     }
 
-    return getEventById(eventId);
-  } catch (error) {
-    if (error.code === 'ER_DUP_ENTRY') {
+    return event;
+  },
+
+  updateEvent: async (eventId, event) => {
+    const existingEvent = await repository.findEventById(eventId);
+
+    if (!existingEvent) {
+      throw createError(EVENT_NOT_FOUND, 'Event not found.');
+    }
+
+    const bookedTickets = await repository.getBookedTicketsCount(eventId);
+    if (event.seats_available < bookedTickets) {
       throw createError(
-        EVENT_CODE_EXISTS,
-        'An event with this event code already exists.'
+        SEATS_BELOW_BOOKED,
+        `Available seats cannot be lower than ${bookedTickets} booked tickets.`
       );
     }
 
-    throw error;
+    return repository.updateEvent(eventId, event);
+  },
+
+  deleteEvent: async (eventId) => {
+    const existingEvent = await repository.findEventById(eventId);
+
+    if (!existingEvent) {
+      throw createError(EVENT_NOT_FOUND, 'Event not found.');
+    }
+
+    const bookingCount = await repository.countBookings(eventId);
+    if (bookingCount > 0) {
+      throw createError(
+        EVENT_HAS_BOOKINGS,
+        'Event cannot be deleted because bookings exist.'
+      );
+    }
+
+    await repository.deleteEvent(eventId);
+    return { message: 'Event deleted successfully.' };
+  },
+
+  addSeats: async (eventId, seats) => {
+    const existingEvent = await repository.findEventById(eventId);
+
+    if (!existingEvent) {
+      throw createError(EVENT_NOT_FOUND, 'Event not found.');
+    }
+
+    return repository.addSeats(eventId, seats);
   }
-};
+});
 
-export const deleteEvent = async (eventId) => {
-  const [result] = await pool.execute(
-    'DELETE FROM events WHERE id = ?',
-    [eventId]
-  );
+const eventService = createEventService(eventRepository);
 
-  if (result.affectedRows === 0) {
-    throw createError(EVENT_NOT_FOUND, 'Event not found.');
-  }
+export const createEvent = (event) => eventService.createEvent(event);
+export const getEvents = (filters) =>
+  eventService.listUpcomingEvents(filters);
+export const getEventById = (eventId) =>
+  eventService.getEventById(eventId);
+export const updateEvent = (eventId, event) =>
+  eventService.updateEvent(eventId, event);
+export const deleteEvent = (eventId) =>
+  eventService.deleteEvent(eventId);
+export const addSeats = (eventId, seats) =>
+  eventService.addSeats(eventId, seats);
 
-  return { message: 'Event deleted successfully.' };
-};
-
-export default createEvent;
+export default eventService;

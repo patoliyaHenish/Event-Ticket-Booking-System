@@ -1,26 +1,65 @@
 import express from 'express';
 
 import {
+  addSeats,
   create,
   get,
   list,
   remove,
   update
 } from '../controllers/event.controller.js';
-import {
-  authenticate,
-  requireAdmin
-} from '../middleware/authenticate.middleware.js';
+import { authenticate } from '../middleware/authenticate.middleware.js';
+import { requireAdmin } from '../middleware/admin.middleware.js';
 import { validateRequest } from '../utils/helper.js';
-import { eventValidation } from '../validators/event.validation.js';
+import {
+  addSeatsValidation,
+  eventIdValidation,
+  eventQueryValidation,
+  eventValidation
+} from '../validators/event.validation.js';
 
 const router = express.Router();
 
-router.use(authenticate, requireAdmin);
-router.post('/', validateRequest(eventValidation), create);
-router.get('/', list);
-router.get('/:id', get);
-router.put('/:id', validateRequest(eventValidation), update);
-router.delete('/:id', remove);
+router.get(
+  '/',
+  validateRequest(eventQueryValidation, 'query'),
+  list
+);
+router.get(
+  '/:id',
+  validateRequest(eventIdValidation, 'params'),
+  get
+);
+
+router.post(
+  '/',
+  authenticate,
+  requireAdmin,
+  validateRequest(eventValidation),
+  create
+);
+router.put(
+  '/:id',
+  authenticate,
+  requireAdmin,
+  validateRequest(eventIdValidation, 'params'),
+  validateRequest(eventValidation),
+  update
+);
+router.delete(
+  '/:id',
+  authenticate,
+  requireAdmin,
+  validateRequest(eventIdValidation, 'params'),
+  remove
+);
+router.patch(
+  '/:id/seats',
+  authenticate,
+  requireAdmin,
+  validateRequest(eventIdValidation, 'params'),
+  validateRequest(addSeatsValidation),
+  addSeats
+);
 
 export default router;

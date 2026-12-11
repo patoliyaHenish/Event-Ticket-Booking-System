@@ -5,7 +5,11 @@ const futureDate = () =>
     .date()
     .typeError('Event date must be a valid date.')
     .required('Event date is required.')
-    .min(new Date(), 'Event date must be in the future.');
+    .test(
+      'future-date',
+      'Event date must be in the future.',
+      (value) => value instanceof Date && value > new Date()
+    );
 
 export const eventValidation = yup.object({
   event_code: yup
@@ -42,4 +46,60 @@ export const eventValidation = yup.object({
     .min(0, 'Seats available must be at least 0.')
 });
 
-export default eventValidation;
+export const eventIdValidation = yup.object({
+  id: yup
+    .number()
+    .integer('Event ID must be an integer.')
+    .positive('Event ID must be positive.')
+    .typeError('Event ID must be a number.')
+    .required('Event ID is required.')
+});
+
+export const eventQueryValidation = yup.object({
+  search: yup.string().trim().max(150).notRequired(),
+  name: yup.string().trim().max(150).notRequired(),
+  venue: yup.string().trim().max(200).notRequired(),
+  category: yup.string().trim().max(100).notRequired(),
+  date: yup
+    .date()
+    .typeError('Date filter must be a valid date.')
+    .notRequired(),
+  minPrice: yup
+    .number()
+    .typeError('Minimum price must be a number.')
+    .min(0, 'Minimum price must be at least 0.')
+    .notRequired(),
+  maxPrice: yup
+    .number()
+    .typeError('Maximum price must be a number.')
+    .min(0, 'Maximum price must be at least 0.')
+    .test(
+      'max-price',
+      'Maximum price must be greater than or equal to minimum price.',
+      function (value) {
+        const minPrice = this.parent.minPrice;
+        return value === undefined || minPrice === undefined || value >= minPrice;
+      }
+    )
+    .notRequired(),
+  page: yup
+    .number()
+    .integer('Page must be an integer.')
+    .positive('Page must be positive.')
+    .default(1),
+  limit: yup
+    .number()
+    .integer('Limit must be an integer.')
+    .min(1, 'Limit must be at least 1.')
+    .max(100, 'Limit must be 100 or fewer.')
+    .default(10)
+});
+
+export const addSeatsValidation = yup.object({
+  seats: yup
+    .number()
+    .integer('Seats must be an integer.')
+    .positive('Seats must be a positive integer.')
+    .typeError('Seats must be a number.')
+    .required('Seats is required.')
+});
