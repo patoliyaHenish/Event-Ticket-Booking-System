@@ -6,6 +6,8 @@ import bcrypt from 'bcryptjs';
 import pool from '../src/config/db.js';
 import { registerUser } from '../src/services/auth.service.js';
 import authRoutes from '../src/routes/auth.route.js';
+import { validateRequest } from '../src/utils/helper.js';
+import { registerValidation } from '../src/validators/register.validation.js';
 
 test('registerUser inserts a hashed user and returns public fields', async (t) => {
   const originalExecute = pool.execute;
@@ -54,4 +56,57 @@ test('auth routes expose POST /register', () => {
   );
 
   assert.ok(route);
+});
+
+test('register validation normalizes and strips unknown fields', async () => {
+  const middleware = validateRequest(registerValidation);
+  const req = {
+    body: {
+      name: '  Test User ',
+      email: ' TEST@example.com ',
+      password: 'Secret123',
+      role: 'admin'
+    }
+  };
+  let nextCalled = false;
+
+  await middleware(req, {}, () => {
+    nextCalled = true;
+  });
+
+  assert.equal(nextCalled, true);
+  assert.deepEqual(req.body, {
+    name: 'Test User',
+    email: 'test@example.com',
+    password: 'Secret123'
+  });
+});
+
+test('register validation returns field errors for invalid input', async () => {
+  const middleware = validateRequest(registerValidation);
+  const req = { body: { name: '', email: 'invalid', password: 'weak' } };
+  let statusCode;
+  let responseBody;
+
+  await middleware(
+    req,
+    {
+      status(code) {
+        statusCode = code;
+        return this;
+      },
+      json(body) {
+        responseBody = body;
+        return this;
+      }
+    },
+    () => assert.fail('next should not be called')
+  );
+
+  assert.equal(statusCode, 400);
+  assert.equal(responseBody.message, 'Validation failed.');
+  assert.equal(
+    new Set(responseBody.errors.map(({ field }) => field)).size,
+    3
+  );
 });

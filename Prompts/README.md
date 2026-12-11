@@ -26,6 +26,12 @@ Project Documentation :-
   - Replacing the placeholder authentication route with the registration route.
 - Copilot also added focused tests for password hashing, database insert parameters, input validation, and route registration.
 - I used Copilot to run syntax checks and the backend test suite. The test suite passed all three registration tests.
+- I asked Copilot to add backend Yup validation for the registration endpoint.
+- Copilot created a reusable `validateRequest()` helper in `helper.js` and a `registerValidation` schema in `register.validation.js`.
+- The validation middleware now trims and normalizes input, removes unknown fields, and returns structured field errors for invalid requests.
+- The registration schema validates name length, email format and normalization, password length, uppercase letters, and numbers.
+- Copilot wired the validation middleware before the registration controller in `auth.route.js`.
+- I used Copilot to add validation tests and run the backend test suite. All five backend tests passed.
 - I also asked Copilot to implement the frontend registration experience with React Router, RTK Query, Tailwind CSS, MUI, Lucide React, Formik, Yup, and React Hot Toast.
 - Copilot created the registration page, navbar, layout, and `authApi.js` mutation, then connected the page to `POST /api/auth/register`.
 - Copilot helped add frontend validation, password show/hide functionality, responsive layouts, dark/light theme settings, a custom cursor, and a settings drawer.
@@ -47,5 +53,7 @@ At the same time, I treated the generated implementation as a starting point rat
 For the frontend, AI also helped me iterate quickly on design feedback. I could describe visual issues from screenshots, ask for targeted fixes, and then validate the result with the production build and linter. This reduced repetitive manual work, especially when applying the shared palette, fixing dark-mode contrast, and adjusting responsive behavior.
 
 The video-background update showed how AI can turn visual feedback into targeted code changes. I described the desired full-page layout and mobile spacing, and Copilot updated the registration section, responsive widths, video layer, and overlay. I reviewed the result and validated it with the frontend build and linter.
+
+The backend validation update also showed the benefit of using AI for a focused architectural change. Copilot inspected the existing Express route and controller, added a reusable middleware pattern, and matched the backend rules to the frontend form. I reviewed the schema and response format, then validated the implementation with backend tests.
 
 I still reviewed every AI-generated change and tested the important behavior myself. AI accelerated implementation and design iteration, but I remained responsible for checking the final output, deciding which changes matched the request, and ensuring the frontend stayed usable on desktop and mobile.
