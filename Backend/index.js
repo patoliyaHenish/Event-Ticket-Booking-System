@@ -3,6 +3,7 @@ import express from "express";
 
 import cors from "cors";
 import pool, { connectDatabase } from "./src/config/db.js";
+import { uploadsDir } from "./src/middleware/upload.middleware.js";
 import routes from "./src/routes/index.js";
 
 const app = express();
@@ -16,6 +17,7 @@ const corsOptions = {
 
 app.use(cors(corsOptions));
 app.use(express.json({ limit: "10mb" }));
+app.use("/uploads", express.static(uploadsDir));
 
 app.get("/", (req, res) => {
   res.send("Hello World!");

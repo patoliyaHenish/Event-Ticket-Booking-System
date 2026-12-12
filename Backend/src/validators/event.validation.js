@@ -43,7 +43,18 @@ export const eventValidation = yup.object({
     .integer('Seats available must be an integer.')
     .typeError('Seats available must be a number.')
     .required('Seats available is required.')
-    .min(0, 'Seats available must be at least 0.')
+    .min(0, 'Seats available must be at least 0.'),
+  image_url: yup
+    .string()
+    .trim()
+    .max(255, 'Image URL must be 255 characters or fewer.')
+    .notRequired(),
+  status: yup
+    .string()
+    .trim()
+    .oneOf(['active', 'cancelled', 'completed'], 'Status must be active, cancelled, or completed.')
+    .default('active')
+    .notRequired()
 });
 
 export const eventIdValidation = yup.object({
@@ -57,12 +68,22 @@ export const eventIdValidation = yup.object({
 
 export const eventQueryValidation = yup.object({
   search: yup.string().trim().max(150).notRequired(),
+  eventCode: yup.string().trim().max(50).notRequired(),
   name: yup.string().trim().max(150).notRequired(),
   venue: yup.string().trim().max(200).notRequired(),
   category: yup.string().trim().max(100).notRequired(),
+  status: yup
+    .string()
+    .trim()
+    .oneOf(['active', 'cancelled', 'completed'], 'Status must be active, cancelled, or completed.')
+    .notRequired(),
   date: yup
     .date()
     .typeError('Date filter must be a valid date.')
+    .notRequired(),
+  dateTime: yup
+    .date()
+    .typeError('Date and time filter must be valid.')
     .notRequired(),
   minPrice: yup
     .number()
@@ -81,6 +102,12 @@ export const eventQueryValidation = yup.object({
         return value === undefined || minPrice === undefined || value >= minPrice;
       }
     )
+    .notRequired(),
+  seatsAvailable: yup
+    .number()
+    .integer('Available seats must be an integer.')
+    .min(0, 'Available seats must be at least 0.')
+    .typeError('Available seats must be a number.')
     .notRequired(),
   page: yup
     .number()

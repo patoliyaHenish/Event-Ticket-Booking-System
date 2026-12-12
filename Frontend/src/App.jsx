@@ -10,6 +10,9 @@ import CustomCursor from './components/CustomCursor'
 import { useProfileQuery } from './api/authApi'
 import Layout from './layout/Layout'
 import Auth from './pages/Auth/Auth'
+import Events from './pages/Events/Events'
+import EventDetails from './pages/Events/EventDetails'
+import AdminEvents from './pages/Events/AdminEvents'
 import Profile from './pages/Profile'
 
 function AuthRoute({ children }) {
@@ -32,6 +35,18 @@ function ProfileRoute() {
   )
 }
 
+function AdminRoute({ children }) {
+  const { data: profileData, isLoading } = useProfileQuery()
+
+  if (isLoading) return null
+
+  return profileData?.profile?.role === 'admin' ? (
+    children
+  ) : (
+    <Navigate to="/" replace />
+  )
+}
+
 function App() {
   return (
     <>
@@ -41,13 +56,16 @@ function App() {
           <Route element={<Layout />}>
             <Route
               path="/"
+              element={<Events />}
+            />
+            <Route path="/events" element={<Events />} />
+            <Route path="/events/:id" element={<EventDetails />} />
+            <Route
+              path="/admin/events"
               element={
-                <h1
-                  className="text-3xl font-bold"
-                  style={{ color: 'var(--color-text)' }}
-                >
-                  Event Ticket Booking
-                </h1>
+                <AdminRoute>
+                  <AdminEvents />
+                </AdminRoute>
               }
             />
             <Route

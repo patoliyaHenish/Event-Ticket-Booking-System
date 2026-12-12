@@ -137,7 +137,7 @@ function Auth({ mode = 'register' }) {
   })
 
   return (
-    <section className="fixed inset-x-0 bottom-0 top-[73px] flex items-center justify-center overflow-hidden px-4 sm:px-6">
+    <section className="fixed inset-x-0 bottom-0 top-[57px] flex items-center justify-center overflow-hidden px-4 sm:px-6">
       <video
         autoPlay
         loop

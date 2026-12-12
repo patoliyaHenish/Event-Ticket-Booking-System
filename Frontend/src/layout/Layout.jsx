@@ -12,7 +12,7 @@ function Layout() {
 
   return (
     <div
-      className="min-h-screen"
+      className="min-h-screen pt-[57px]"
       style={{ backgroundColor: 'var(--color-background)' }}
     >
       <Navbar
@@ -25,7 +25,11 @@ function Layout() {
         onMobileClose={() => setAdminMenuOpen(false)}
       />
       <main
-        className={`mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 ${isAdmin ? 'lg:ml-64' : ''}`}
+        className={
+          isAdmin
+            ? 'w-full px-4 py-8 sm:px-6 sm:py-12 lg:ml-64 lg:w-[calc(100%-16rem)]'
+            : 'mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12'
+        }
       >
         <Outlet />
       </main>

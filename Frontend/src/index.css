@@ -1,6 +1,47 @@
 @import "tailwindcss";
 
 :root {
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  --border-radius: 12px;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-family: inherit;
+}
+
+body {
+  padding-right: 0 !important;
+}
+
+.MuiTypography-root,
+.MuiButton-root,
+.MuiInputBase-root,
+.MuiMenuItem-root {
+  font-family: ui-sans-serif, system-ui, sans-serif !important;
+}
+
+.MuiButton-root {
+  box-shadow: none !important;
+}
+
+.rounded-xl,
+.rounded-2xl,
+.rounded-3xl,
+.MuiPaper-root,
+.MuiCard-root,
+.MuiDialog-paper,
+.MuiOutlinedInput-root,
+.MuiButton-root,
+.MuiChip-root,
+.MuiPaginationItem-root {
+  border-radius: var(--border-radius) !important;
+}
+
+:root {
   --color-primary: #5b21b6;
   --color-primary-dark: #3b0764;
   --color-primary-light: #7c3aed;

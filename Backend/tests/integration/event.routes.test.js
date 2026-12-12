@@ -1,10 +1,13 @@
 import assert from 'node:assert/strict';
+import { existsSync, unlinkSync } from 'node:fs';
+import path from 'node:path';
 import test from 'node:test';
 
 import express from 'express';
 import jwt from 'jsonwebtoken';
 
 import pool from '../../src/config/db.js';
+import { uploadsDir } from '../../src/middleware/upload.middleware.js';
 import eventRoutes from '../../src/routes/event.route.js';
 
 const futureDate = new Date(Date.now() + 86400000);
@@ -102,6 +105,31 @@ test('GET /api/events/:id is public', async (t) => {
   assert.equal(body.event.event_code, 'EVT-001');
 });
 
+test('admin GET /api/events/next-code returns the next available code', async (t) => {
+  const originalExecute = pool.execute;
+  const originalSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = 'test-jwt-secret';
+  pool.execute = async () => [[
+    { event_code: 'EV1' },
+    { event_code: 'EV2' }
+  ]];
+  const { server, baseUrl } = await startServer();
+
+  t.after(async () => {
+    pool.execute = originalExecute;
+    process.env.JWT_SECRET = originalSecret;
+    await new Promise((resolve) => server.close(resolve));
+  });
+
+  const response = await fetch(`${baseUrl}/api/events/next-code`, {
+    headers: { cookie: authCookie('admin') }
+  });
+  const body = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.equal(body.event_code, 'EV3');
+});
+
 test('admin event create requires authentication and admin role', async (t) => {
   const originalSecret = process.env.JWT_SECRET;
   process.env.JWT_SECRET = 'test-jwt-secret';
@@ -180,6 +208,63 @@ test('admin POST /api/events creates an event', async (t) => {
 
   assert.equal(response.status, 201);
   assert.equal(body.event.event_code, 'EVT-001');
+});
+
+test('admin POST /api/events uploads an event image', async (t) => {
+  const originalExecute = pool.execute;
+  const originalSecret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = 'test-jwt-secret';
+  let uploadedImageUrl;
+
+  pool.execute = async (sql, values) => {
+    if (sql.startsWith('INSERT')) {
+      uploadedImageUrl = values[7];
+      return [{ insertId: 12 }];
+    }
+
+    return [[eventRecord]];
+  };
+
+  const { server, baseUrl } = await startServer();
+
+  t.after(async () => {
+    pool.execute = originalExecute;
+    process.env.JWT_SECRET = originalSecret;
+    await new Promise((resolve) => server.close(resolve));
+
+    if (uploadedImageUrl) {
+      const uploadPath = path.join(
+        uploadsDir,
+        path.basename(uploadedImageUrl)
+      );
+      if (existsSync(uploadPath)) {
+        unlinkSync(uploadPath);
+      }
+    }
+  });
+
+  const form = new FormData();
+  form.append('event_code', 'EVT-001');
+  form.append('name', 'Tech Meetup');
+  form.append('venue', 'Convention Hall');
+  form.append('category', 'Technology');
+  form.append('event_date', futureDate.toISOString());
+  form.append('ticket_price', '25');
+  form.append('seats_available', '100');
+  form.append(
+    'image',
+    new Blob(['event-image'], { type: 'image/png' }),
+    'event.png'
+  );
+
+  const response = await fetch(`${baseUrl}/api/events`, {
+    method: 'POST',
+    headers: { cookie: authCookie('admin') },
+    body: form
+  });
+
+  assert.equal(response.status, 201);
+  assert.match(uploadedImageUrl, /^\/uploads\/.+\.png$/);
 });
 
 test('admin PATCH /api/events/:id/seats adds available seats', async (t) => {

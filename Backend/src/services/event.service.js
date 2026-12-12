@@ -40,6 +40,23 @@ export const createEventService = (repository) => ({
     return event;
   },
 
+  getNextEventCode: async () => {
+    const events = await repository.findEventCodes();
+    const usedNumbers = new Set(
+      events
+        .map(({ event_code }) => event_code.match(/^EV(\d+)$/)?.[1])
+        .filter(Boolean)
+        .map(Number)
+    );
+
+    let nextNumber = 1;
+    while (usedNumbers.has(nextNumber)) {
+      nextNumber += 1;
+    }
+
+    return `EV${nextNumber}`;
+  },
+
   updateEvent: async (eventId, event) => {
     const existingEvent = await repository.findEventById(eventId);
 
@@ -95,6 +112,8 @@ export const getEvents = (filters) =>
   eventService.listUpcomingEvents(filters);
 export const getEventById = (eventId) =>
   eventService.getEventById(eventId);
+export const getNextEventCode = () =>
+  eventService.getNextEventCode();
 export const updateEvent = (eventId, event) =>
   eventService.updateEvent(eventId, event);
 export const deleteEvent = (eventId) =>

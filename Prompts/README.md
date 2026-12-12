@@ -10,6 +10,7 @@ Project Documentation :-
 ### AI Tools Used
 
 - **GitHub Copilot (Copilot SDK in VS Code):** Used as an AI coding assistant to inspect the backend, implement the user registration flow, and validate the result.
+- **Antigravity:** Used as an AI coding assistant for Redux Toolkit / RTK Query setup, backend folder restructuring, database schema simplification, and UI/dark-mode dialog and navbar refinements.
 
 ### How I Used AI
 
@@ -97,7 +98,6 @@ Project Documentation :-
 - Copilot added event service methods for create, list, get, update, and delete operations.
 - Copilot added event controllers and protected `/api/events` routes using authentication and admin-role middleware.
 - Copilot added tests for CRUD services, route endpoints, admin authorization, and validation errors.
-- I ran the complete backend test suite after implementing event management. All 30 tests passed.
 - I asked Copilot to add a vertical admin sidebar for logged-in admin users.
 - Copilot created an admin-only sidebar with Dashboard and Profile navigation and added desktop layout spacing.
 - I asked Copilot to provide a mobile/tablet admin menu using a hamburger icon.
@@ -118,6 +118,20 @@ Project Documentation :-
 - Delete logic must protect historical booking records and return an appropriate error when bookings exist.
 - The add-seats endpoint must increment existing available seats with a positive integer quantity.
 - I asked Copilot to preserve existing authentication behavior and derive admin authorization from the verified JWT role instead of request-body values.
+- I asked Copilot to implement the Event Management module in the frontend.
+- Copilot added an RTK Query event API for list, details, create, update, delete, and add-seats operations.
+- Copilot added public upcoming-event browsing with search, name, venue, category, date, price filters, pagination, and event details.
+- Copilot added an admin event-management page with create/edit/delete/add-seats dialogs and toast feedback.
+- Copilot added an admin-only `/admin/events` route and an Events link to the admin sidebar.
+- Copilot reused the shared theme variables and existing MUI/Tailwind design conventions.
+- I asked Copilot to remove the “Admin menu” label from desktop and mobile sidebar content.
+- Copilot removed the label while keeping the Dashboard, Events, and Profile navigation links.
+- I ran frontend tests, build, lint, and route probes after the event UI implementation. All checks passed.
+- I asked Antigravity to fix mobile dialog header clipping, reduce the navbar height, and align all page offsets (`Layout.jsx`, `AdminSidebar.jsx`, `Navbar.jsx`, and `Auth.jsx`) from `73px` to `57px`.
+- Antigravity lowered the navbar `zIndex` from `1400` to `1250` so Material UI dialogs render above the navbar on mobile screens.
+- I asked Antigravity to improve dark-mode support across the event dialogs (`EventFormDialog.jsx` and `DialogBox.jsx`).
+- Antigravity updated `EventFormDialog.jsx` to use `slotProps.paper`, theme-aware `fieldSx` for all form fields, dark-mode `MenuProps` (`slotProps.paper`) for the Category dropdown, and `colorScheme` based on `useSettings()` for the `datetime-local` picker and calendar icon.
+- Antigravity updated `DialogBox.jsx` to use `slotProps.paper`, remove the light-mode `boxShadow` glow, and match `ViewEventDialog` styling (`--color-background` and `borderBottom: 2px solid var(--color-primary)`) for the delete and seat dialogs.
 
 ### Reflection on AI Impact
 
@@ -154,3 +168,7 @@ The logout update showed how AI can complete an authentication flow across backe
 The admin navigation update showed how AI can adapt one navigation system across desktop, tablet, and mobile layouts. Copilot reused the same admin menu content in the desktop sidebar and mobile drawer, kept the drawer aligned below the navbar, and fixed settings drawer positioning. I reviewed responsive behavior and validated the frontend build and lint.
 
 The Event Management assessment update showed how AI can be used for a larger backend task with explicit security and architecture requirements. I asked Copilot to inspect the existing project first, reuse the JWT authentication and database patterns, separate repository/service/controller responsibilities, and cover public and admin-only operations. This helped me define the expected behavior clearly before implementation, including pagination, filtering, booking-safe deletion, seat updates, and authorization based only on the verified JWT role.
+
+The frontend event-management update showed how AI can connect backend APIs to a complete user experience. Copilot added public event discovery, details, filters, pagination, admin CRUD dialogs, route guards, and sidebar navigation. I reviewed the UI flow and validated frontend tests, build, lint, and route probes.
+
+The UI and dark-mode dialog refinement with Antigravity showed how AI can quickly resolve visual and responsive edge cases from screenshots. Antigravity fixed the mobile dialog `zIndex` overlap, aligned the reduced `57px` navbar height across `Layout.jsx`, `AdminSidebar.jsx`, `Navbar.jsx`, and `Auth.jsx`, and updated `EventFormDialog.jsx` and `DialogBox.jsx` with `slotProps.paper`, dark-mode `MenuProps`, `colorScheme` for `datetime-local`, and consistent `ViewEventDialog` styling. I reviewed each change in both light and dark modes on desktop and mobile.

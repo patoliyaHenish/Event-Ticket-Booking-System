@@ -50,6 +50,15 @@ export const get = async (req, res, next) => {
   }
 };
 
+export const getNextCode = async (_req, res, next) => {
+  try {
+    const eventCode = await eventService.getNextEventCode();
+    return res.status(200).json({ event_code: eventCode });
+  } catch (error) {
+    return next(error);
+  }
+};
+
 export const update = async (req, res, next) => {
   try {
     const event = await eventService.updateEvent(

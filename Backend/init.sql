@@ -37,3 +37,9 @@ CREATE TABLE bookings (
     FOREIGN KEY (user_id) REFERENCES users(id),
     FOREIGN KEY (event_id) REFERENCES events(id)
 );
+
+ALTER TABLE events
+ADD COLUMN status ENUM('active', 'cancelled', 'completed') NOT NULL DEFAULT 'active';
+
+ALTER TABLE events
+ADD COLUMN status_updated_at TIMESTAMP NULL DEFAULT NULL;

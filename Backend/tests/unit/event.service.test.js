@@ -90,3 +90,15 @@ test('getEventById throws for missing event', async () => {
     (error) => error.code === 'EVENT_NOT_FOUND'
   );
 });
+
+test('getNextEventCode returns the first available EV code', async () => {
+  const service = createEventService({
+    findEventCodes: async () => [
+      { event_code: 'EV1' },
+      { event_code: 'EV3' },
+      { event_code: 'EVT-001' }
+    ]
+  });
+
+  assert.equal(await service.getNextEventCode(), 'EV2');
+});

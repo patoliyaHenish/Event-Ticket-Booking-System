@@ -33,13 +33,16 @@ function Navbar({
   return (
     <>
       <nav
-        className="flex items-center justify-between border-b px-6 py-4"
+        className="flex items-center justify-between border-b px-6 py-2.5"
         aria-label="Main navigation"
         style={{
           backgroundColor: 'var(--color-surface)',
           borderColor: 'var(--color-border)',
-          position: 'relative',
-          zIndex: 1400,
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 1250,
         }}
       >
         <div className="flex items-center gap-2">
@@ -168,11 +171,11 @@ function Navbar({
         onClose={() => setSettingsOpen(false)}
         sx={{
           '& .MuiDrawer-paper': {
-            top: '73px',
-            height: 'calc(100% - 73px)',
+            top: '57px',
+            height: 'calc(100% - 57px)',
           },
           '& .MuiBackdrop-root': {
-            top: '73px',
+            top: '57px',
           },
         }}
         PaperProps={{

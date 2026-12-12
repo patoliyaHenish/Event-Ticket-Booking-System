@@ -271,9 +271,6 @@ function ChangePasswordDialog({ open, onClose }) {
             disabled={changeState.isLoading}
             sx={{
               borderRadius: '6px',
-              minHeight: 48,
-              px: 3,
-              py: 1.5,
               backgroundColor:
                 theme === 'dark'
                   ? 'var(--color-primary-dark)'

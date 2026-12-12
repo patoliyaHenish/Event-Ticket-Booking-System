@@ -18,18 +18,25 @@ const eventFields = [
   'event_date',
   'ticket_price',
   'seats_available',
+  'image_url',
+  'status',
+  'status_updated_at',
   'created_at',
   'updated_at'
 ];
 
 const buildUpcomingWhere = ({
   search,
+  eventCode,
   name,
   venue,
   category,
+  status,
   date,
+  dateTime,
   minPrice,
-  maxPrice
+  maxPrice,
+  seatsAvailable
 }) => {
   const clauses = ['event_date >= NOW()'];
   const values = [];
@@ -40,6 +47,11 @@ const buildUpcomingWhere = ({
     );
     const searchValue = `%${search}%`;
     values.push(searchValue, searchValue, searchValue, searchValue);
+  }
+
+  if (eventCode) {
+    clauses.push('event_code LIKE ?');
+    values.push(`%${eventCode}%`);
   }
 
   if (name) {
@@ -57,9 +69,19 @@ const buildUpcomingWhere = ({
     values.push(`%${category}%`);
   }
 
+  if (status) {
+    clauses.push('status = ?');
+    values.push(status);
+  }
+
   if (date) {
     clauses.push('DATE(event_date) = ?');
     values.push(date.toISOString().slice(0, 10));
+  }
+
+  if (dateTime) {
+    clauses.push('event_date = ?');
+    values.push(dateTime);
   }
 
   if (minPrice !== undefined) {
@@ -72,6 +94,11 @@ const buildUpcomingWhere = ({
     values.push(maxPrice);
   }
 
+  if (seatsAvailable !== undefined) {
+    clauses.push('seats_available = ?');
+    values.push(seatsAvailable);
+  }
+
   return {
     where: clauses.join(' AND '),
     values
@@ -81,7 +108,7 @@ const buildUpcomingWhere = ({
 export const createEvent = async (event) => {
   try {
     const [result] = await pool.execute(
-      'INSERT INTO events (event_code, name, venue, category, event_date, ticket_price, seats_available) VALUES (?, ?, ?, ?, ?, ?, ?)',
+      'INSERT INTO events (event_code, name, venue, category, event_date, ticket_price, seats_available, image_url, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
       [
         event.event_code,
         event.name,
@@ -89,7 +116,9 @@ export const createEvent = async (event) => {
         event.category,
         event.event_date,
         event.ticket_price,
-        event.seats_available
+        event.seats_available,
+        event.image_url ?? null,
+        event.status || 'active'
       ]
     );
 
@@ -136,10 +165,18 @@ export const findEventById = async (eventId) => {
   return events[0] ?? null;
 };
 
+export const findEventCodes = async () => {
+  const [events] = await pool.execute(
+    "SELECT event_code FROM events WHERE event_code LIKE 'EV%'"
+  );
+
+  return events;
+};
+
 export const updateEvent = async (eventId, event) => {
   try {
     const [result] = await pool.execute(
-      'UPDATE events SET event_code = ?, name = ?, venue = ?, category = ?, event_date = ?, ticket_price = ?, seats_available = ? WHERE id = ?',
+      'UPDATE events SET event_code = ?, name = ?, venue = ?, category = ?, event_date = ?, ticket_price = ?, seats_available = ?, image_url = COALESCE(?, image_url), status_updated_at = IF(status <> ?, NOW(), status_updated_at), status = ? WHERE id = ?',
       [
         event.event_code,
         event.name,
@@ -148,6 +185,9 @@ export const updateEvent = async (eventId, event) => {
         event.event_date,
         event.ticket_price,
         event.seats_available,
+        event.image_url ?? null,
+        event.status || 'active',
+        event.status || 'active',
         eventId
       ]
     );
@@ -237,6 +277,7 @@ export const eventRepository = {
   findUpcomingEvents,
   countUpcomingEvents,
   findEventById,
+  findEventCodes,
   updateEvent,
   deleteEvent,
   countBookings,
