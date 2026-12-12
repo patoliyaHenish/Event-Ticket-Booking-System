@@ -135,6 +135,11 @@ Project Documentation :-
 - I asked Antigravity to implement Phase 1 of the Ticket Booking backend module (`POST /api/events/:id/book`) using TDD.
 - Antigravity inspected the existing backend architecture, wrote failing unit and validation tests in `tests/unit/booking.service.test.js`, and then implemented `booking.validator.js`, `booking.repository.js` (using a MySQL transaction with `SELECT ... FOR UPDATE` to prevent overselling), `booking.service.js`, `booking.controller.js`, and the `POST /:id/book` route in `event.route.js`.
 - All 4 Phase 1 booking unit tests passed.
+- I asked Antigravity to implement the Frontend Ticket Booking flow (`bookingApi.js` and `EventDetails.jsx`), show `booked_seats` in the Admin Events table, and redirect users back to the same event details page after login/registration.
+- I asked Antigravity to build a modern `Home.jsx` and `HeroBanner.jsx` with GSAP staggered animations, Framer Motion interactions, Locomotive Scroll smooth scrolling, and an animated scroll-down button.
+- Antigravity also implemented `BubbleCanvas.jsx`—an interactive HTML Canvas 3D glossy bubble mini-game with boundary/collision blasting, mouse repulsion, double-click grab & hit physics, click-to-pop particle bursts, a live popped-bubble counter with pop animation and play hint, `contentRef` text-obstacle avoidance, `prefers-reduced-motion` support, gradual 1-second edge spawning, and automatic bubble popping every 13 seconds.
+- I asked Antigravity to expand the Home page (`Home.jsx`), add a `Footer.jsx` component, and add **Home**, **Events**, **About Us**, and **Contact Us** links to `Navbar.jsx` with Locomotive Scroll smooth hash navigation (`Layout.jsx`).
+- Antigravity added **Browse by Category**, **How It Works**, **About Us** (with stats and an asymmetric 4-image collage), and **Contact Us** sections, along with status badges and inner hover animations on event/category cards.
 
 ### Reflection on AI Impact
 
@@ -177,3 +182,5 @@ The frontend event-management update showed how AI can connect backend APIs to a
 The UI and dark-mode dialog refinement with Antigravity showed how AI can quickly resolve visual and responsive edge cases from screenshots. Antigravity fixed the mobile dialog `zIndex` overlap, aligned the reduced `57px` navbar height across `Layout.jsx`, `AdminSidebar.jsx`, `Navbar.jsx`, and `Auth.jsx`, and updated `EventFormDialog.jsx` and `DialogBox.jsx` with `slotProps.paper`, dark-mode `MenuProps`, `colorScheme` for `datetime-local`, and consistent `ViewEventDialog` styling. I reviewed each change in both light and dark modes on desktop and mobile.
 
 The Phase 1 Ticket Booking implementation with Antigravity reinforced the value of TDD and clean layering. Writing failing validation and service tests first clarified the exact contract, while keeping SQL transactions and `SELECT ... FOR UPDATE` row-level locking inside `booking.repository.js` kept `booking.service.js` easy to unit-test without a live database.
+
+The Frontend Ticket Booking and interactive Home Hero updates with Antigravity showed how AI can combine functional flows with engaging UI. Antigravity connected `bookingApi.js` to `EventDetails.jsx`, preserved the redirect path across login/registration, and built `HeroBanner.jsx`, `BubbleCanvas.jsx`, `Home.jsx`, and `Footer.jsx` using GSAP, Framer Motion, Locomotive Scroll, and HTML Canvas physics—iteratively refining typography, spacing, light/dark contrast, card hover animations, and smooth section navigation based on visual feedback.

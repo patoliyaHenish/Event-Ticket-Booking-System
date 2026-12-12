@@ -10,6 +10,7 @@ import CustomCursor from './components/CustomCursor'
 import { useProfileQuery } from './api/authApi'
 import Layout from './layout/Layout'
 import Auth from './pages/Auth/Auth'
+import Home from './pages/Home'
 import Events from './pages/Events/Events'
 import EventDetails from './pages/Events/EventDetails'
 import AdminEvents from './pages/Events/AdminEvents'
@@ -56,7 +57,7 @@ function App() {
           <Route element={<Layout />}>
             <Route
               path="/"
-              element={<Events />}
+              element={<Home />}
             />
             <Route path="/events" element={<Events />} />
             <Route path="/events/:id" element={<EventDetails />} />

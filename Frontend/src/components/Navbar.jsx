@@ -36,7 +36,7 @@ function Navbar({
         className="flex items-center justify-between border-b px-6 py-2.5"
         aria-label="Main navigation"
         style={{
-          backgroundColor: 'var(--color-surface)',
+          backgroundColor: 'var(--color-background)',
           borderColor: 'var(--color-border)',
           position: 'fixed',
           top: 0,
@@ -93,6 +93,37 @@ function Navbar({
             </span>
           )}
         </div>
+        <div className="hidden items-center gap-6 text-sm font-semibold md:flex">
+          <Link
+            to="/"
+            style={{ color: 'var(--color-text)' }}
+            className="transition-colors hover:underline"
+          >
+            Home
+          </Link>
+          <Link
+            to="/events"
+            style={{ color: 'var(--color-text)' }}
+            className="transition-colors hover:underline"
+          >
+            Events
+          </Link>
+          <Link
+            to="/#about-us"
+            style={{ color: 'var(--color-text)' }}
+            className="transition-colors hover:underline"
+          >
+            About Us
+          </Link>
+          <Link
+            to="/#contact-us"
+            style={{ color: 'var(--color-text)' }}
+            className="transition-colors hover:underline"
+          >
+            Contact Us
+          </Link>
+        </div>
+
         <div className="flex items-center gap-3">
           <Tooltip title="Site settings">
             <IconButton

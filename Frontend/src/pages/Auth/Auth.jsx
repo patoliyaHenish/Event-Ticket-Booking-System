@@ -15,7 +15,7 @@ import {
 import { useFormik } from 'formik'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import * as yup from 'yup'
 
 import {
@@ -87,7 +87,9 @@ const getFieldStyles = () => ({
 
 function Auth({ mode = 'register' }) {
   const isLogin = mode === 'login'
+  const location = useLocation()
   const navigate = useNavigate()
+  const redirectTo = location.state?.from || '/'
   const { theme } = useSettings()
   const [showPassword, setShowPassword] = useState(false)
   const [registerUser, registerState] = useRegisterMutation()
@@ -114,7 +116,7 @@ function Auth({ mode = 'register' }) {
           : await registerUser(payload).unwrap()
 
         if (isLogin) {
-          navigate('/', { replace: true })
+          navigate(redirectTo, { replace: true })
         }
 
         toast.success(

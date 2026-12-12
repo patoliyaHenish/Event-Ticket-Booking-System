@@ -516,6 +516,7 @@ function AdminEvents() {
                 'Date',
                 'Price',
                 'Seats',
+                'Booked',
                 'Status',
                 'Actions',
               ].map((label) => (
@@ -535,7 +536,7 @@ function AdminEvents() {
             {isLoading ? (
               <TableRow>
                 <TableCell
-                  colSpan={10}
+                  colSpan={11}
                   sx={{ color: 'var(--color-muted)' }}
                 >
                   Loading events...
@@ -544,7 +545,7 @@ function AdminEvents() {
             ) : events.length === 0 ? (
               <TableRow>
                 <TableCell
-                  colSpan={10}
+                  colSpan={11}
                   align="center"
                   sx={{ py: 8, color: 'var(--color-text)' }}
                 >
@@ -629,6 +630,9 @@ function AdminEvents() {
                     <span className="font-semibold">
                       {event.seats_available}
                     </span>
+                  </TableCell>
+                  <TableCell sx={{ color: 'var(--color-text)' }}>
+                    {event.booked_seats ?? 0}
                   </TableCell>
                   <TableCell>
                     <span

@@ -18,6 +18,7 @@ const eventFields = [
   'event_date',
   'ticket_price',
   'seats_available',
+  "(SELECT COALESCE(SUM(b.tickets), 0) FROM bookings b WHERE b.event_id = events.id AND b.status = 'confirmed') AS booked_seats",
   'image_url',
   'status',
   'status_updated_at',
