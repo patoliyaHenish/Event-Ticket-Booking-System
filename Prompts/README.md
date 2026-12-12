@@ -132,6 +132,9 @@ Project Documentation :-
 - I asked Antigravity to improve dark-mode support across the event dialogs (`EventFormDialog.jsx` and `DialogBox.jsx`).
 - Antigravity updated `EventFormDialog.jsx` to use `slotProps.paper`, theme-aware `fieldSx` for all form fields, dark-mode `MenuProps` (`slotProps.paper`) for the Category dropdown, and `colorScheme` based on `useSettings()` for the `datetime-local` picker and calendar icon.
 - Antigravity updated `DialogBox.jsx` to use `slotProps.paper`, remove the light-mode `boxShadow` glow, and match `ViewEventDialog` styling (`--color-background` and `borderBottom: 2px solid var(--color-primary)`) for the delete and seat dialogs.
+- I asked Antigravity to implement Phase 1 of the Ticket Booking backend module (`POST /api/events/:id/book`) using TDD.
+- Antigravity inspected the existing backend architecture, wrote failing unit and validation tests in `tests/unit/booking.service.test.js`, and then implemented `booking.validator.js`, `booking.repository.js` (using a MySQL transaction with `SELECT ... FOR UPDATE` to prevent overselling), `booking.service.js`, `booking.controller.js`, and the `POST /:id/book` route in `event.route.js`.
+- All 4 Phase 1 booking unit tests passed.
 
 ### Reflection on AI Impact
 
@@ -172,3 +175,5 @@ The Event Management assessment update showed how AI can be used for a larger ba
 The frontend event-management update showed how AI can connect backend APIs to a complete user experience. Copilot added public event discovery, details, filters, pagination, admin CRUD dialogs, route guards, and sidebar navigation. I reviewed the UI flow and validated frontend tests, build, lint, and route probes.
 
 The UI and dark-mode dialog refinement with Antigravity showed how AI can quickly resolve visual and responsive edge cases from screenshots. Antigravity fixed the mobile dialog `zIndex` overlap, aligned the reduced `57px` navbar height across `Layout.jsx`, `AdminSidebar.jsx`, `Navbar.jsx`, and `Auth.jsx`, and updated `EventFormDialog.jsx` and `DialogBox.jsx` with `slotProps.paper`, dark-mode `MenuProps`, `colorScheme` for `datetime-local`, and consistent `ViewEventDialog` styling. I reviewed each change in both light and dark modes on desktop and mobile.
+
+The Phase 1 Ticket Booking implementation with Antigravity reinforced the value of TDD and clean layering. Writing failing validation and service tests first clarified the exact contract, while keeping SQL transactions and `SELECT ... FOR UPDATE` row-level locking inside `booking.repository.js` kept `booking.service.js` easy to unit-test without a live database.

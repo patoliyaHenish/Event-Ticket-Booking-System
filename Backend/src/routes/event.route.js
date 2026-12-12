@@ -9,6 +9,7 @@ import {
   remove,
   update
 } from '../controllers/event.controller.js';
+import { bookTickets } from '../controllers/booking.controller.js';
 import { authenticate } from '../middleware/authenticate.middleware.js';
 import { requireAdmin } from '../middleware/admin.middleware.js';
 import { uploadEventImage } from '../middleware/upload.middleware.js';
@@ -19,6 +20,7 @@ import {
   eventQueryValidation,
   eventValidation
 } from '../validators/event.validation.js';
+import { bookTicketsValidation } from '../validators/booking.validator.js';
 
 const router = express.Router();
 
@@ -39,6 +41,14 @@ router.get(
   '/:id',
   validateRequest(eventIdValidation, 'params'),
   get
+);
+
+router.post(
+  '/:id/book',
+  authenticate,
+  validateRequest(eventIdValidation, 'params'),
+  validateRequest(bookTicketsValidation, 'body'),
+  bookTickets
 );
 
 router.post(
