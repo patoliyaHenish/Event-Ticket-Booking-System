@@ -1,16 +1,14 @@
 import { Ticket } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
-function Footer({ isAdmin = false }) {
-  const year = new Date().getFullYear()
+const CURRENT_YEAR = new Date().getFullYear()
+
+function Footer({ isAuthenticated = false }) {
+  const year = CURRENT_YEAR
 
   return (
     <footer
-      className={
-        isAdmin
-          ? 'border-t px-6 py-8 lg:ml-64'
-          : 'border-t px-6 py-8'
-      }
+      className="border-t px-6 py-8"
       style={{
         backgroundColor: 'var(--color-surface)',
         borderColor: 'var(--color-border)',
@@ -38,9 +36,11 @@ function Footer({ isAdmin = false }) {
           <Link to="/events" className="transition-colors hover:underline">
             Events
           </Link>
-          <Link to="/login" className="transition-colors hover:underline">
-            Login
-          </Link>
+          {!isAuthenticated && (
+            <Link to="/login" className="transition-colors hover:underline">
+              Login
+            </Link>
+          )}
         </div>
 
         <p className="text-xs">

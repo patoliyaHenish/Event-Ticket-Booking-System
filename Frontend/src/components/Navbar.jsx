@@ -108,6 +108,15 @@ function Navbar({
           >
             Events
           </Link>
+          {profile && (
+            <Link
+              to="/bookings"
+              style={{ color: 'var(--color-text)' }}
+              className="transition-colors hover:underline"
+            >
+              My Bookings
+            </Link>
+          )}
           <Link
             to="/#about-us"
             style={{ color: 'var(--color-text)' }}

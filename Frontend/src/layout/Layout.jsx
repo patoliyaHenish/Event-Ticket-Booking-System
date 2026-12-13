@@ -56,7 +56,7 @@ function Layout() {
       >
         <Outlet />
       </main>
-      <Footer isAdmin={isAdmin} />
+      {!isAdmin && <Footer isAuthenticated={Boolean(data?.profile)} />}
     </div>
   )
 }

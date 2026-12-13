@@ -43,3 +43,9 @@ ADD COLUMN status ENUM('active', 'cancelled', 'completed') NOT NULL DEFAULT 'act
 
 ALTER TABLE events
 ADD COLUMN status_updated_at TIMESTAMP NULL DEFAULT NULL;
+
+ALTER TABLE bookings
+ADD COLUMN status_updated_at TIMESTAMP NULL DEFAULT NULL;
+
+ALTER TABLE bookings
+ADD COLUMN status_updated_at TIMESTAMP NULL DEFAULT NULL;

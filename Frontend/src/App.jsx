@@ -11,6 +11,10 @@ import { useProfileQuery } from './api/authApi'
 import Layout from './layout/Layout'
 import Auth from './pages/Auth/Auth'
 import Home from './pages/Home'
+import AdminBookings from './pages/Bookings/AdminBookings'
+import Dashboard from './pages/Dashboard'
+import AdminUsers from './pages/Users/AdminUsers'
+import MyBookings from './pages/Bookings/MyBookings'
 import Events from './pages/Events/Events'
 import EventDetails from './pages/Events/EventDetails'
 import AdminEvents from './pages/Events/AdminEvents'
@@ -62,10 +66,34 @@ function App() {
             <Route path="/events" element={<Events />} />
             <Route path="/events/:id" element={<EventDetails />} />
             <Route
+              path="/admin/dashboard"
+              element={
+                <AdminRoute>
+                  <Dashboard />
+                </AdminRoute>
+              }
+            />
+            <Route
               path="/admin/events"
               element={
                 <AdminRoute>
                   <AdminEvents />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin/bookings"
+              element={
+                <AdminRoute>
+                  <AdminBookings />
+                </AdminRoute>
+              }
+            />
+            <Route
+              path="/admin/users"
+              element={
+                <AdminRoute>
+                  <AdminUsers />
                 </AdminRoute>
               }
             />
@@ -88,6 +116,10 @@ function App() {
             <Route
               path="/profile"
               element={<ProfileRoute />}
+            />
+            <Route
+              path="/bookings"
+              element={<MyBookings />}
             />
           </Route>
         </Routes>

@@ -311,14 +311,30 @@ function AdminEvents() {
           </div>
         </div>
         <div className="border-b p-5" style={{ borderColor: 'var(--color-border)' }}>
-          <div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <Button
               variant={filtersOpen ? 'contained' : 'outlined'}
               onClick={() => setFiltersOpen((current) => !current)}
-              sx={filtersOpen ? primaryButtonSx : undefined}
+              sx={
+                filtersOpen
+                  ? primaryButtonSx
+                  : {
+                      borderColor: 'var(--color-border)',
+                      color: 'var(--color-text)',
+                    }
+              }
             >
               {filtersOpen ? 'Hide filters' : 'Show filters'}
             </Button>
+            {filtersOpen && (
+              <Button
+                variant="text"
+                onClick={handleClearFilters}
+                sx={{ color: 'var(--color-primary)' }}
+              >
+                Clear filters
+              </Button>
+            )}
           </div>
           {filtersOpen && (
             <div className="mt-4">

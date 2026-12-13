@@ -1,0 +1,13 @@
+import userService from '../services/user.service.js';
+
+export const getAllUsers = async (req, res, next) => {
+  try {
+    const users = await userService.getAllUsers(req.query);
+    return res.status(200).json({
+      success: true,
+      data: { users },
+    });
+  } catch (error) {
+    return next(error);
+  }
+};

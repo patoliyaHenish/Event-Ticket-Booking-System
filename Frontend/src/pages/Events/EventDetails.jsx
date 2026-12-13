@@ -1,5 +1,5 @@
 import { Button, TextField, Typography } from '@mui/material'
-import { CalendarDays, MapPin, Ticket } from 'lucide-react'
+import { ArrowLeft, CalendarDays, MapPin, Ticket } from 'lucide-react'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
@@ -7,6 +7,7 @@ import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useProfileQuery } from '../../api/authApi'
 import { useBookTicketsMutation } from '../../api/bookingApi'
 import { useGetEventQuery } from '../../api/eventApi'
+import { getEventImageUrl } from '../../utils/eventImage'
 
 const formatDate = (value) =>
   new Intl.DateTimeFormat('en-IN', {
@@ -80,56 +81,153 @@ function EventDetails() {
   return (
     <section className="flex justify-center">
       <div
-        className="w-full max-w-3xl rounded-3xl border p-8 sm:p-10"
+        className="w-full max-w-3xl overflow-hidden rounded-3xl border shadow-xl"
         style={{
           backgroundColor: 'var(--color-surface)',
           borderColor: 'var(--color-border)',
         }}
       >
-        <Typography
-          variant="h3"
-          component="h1"
-          fontWeight={700}
-          style={{ color: 'var(--color-text)' }}
-        >
-          {event.name}
-        </Typography>
-        <Typography
-          className="mt-3"
-          style={{ color: 'var(--color-muted)' }}
-        >
-          {event.category}
-        </Typography>
-
-        <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          <p
-            className="flex items-center gap-3"
-            style={{ color: 'var(--color-text)' }}
-          >
-            <CalendarDays aria-hidden="true" />
-            {formatDate(event.event_date)}
-          </p>
-          <p
-            className="flex items-center gap-3"
-            style={{ color: 'var(--color-text)' }}
-          >
-            <MapPin aria-hidden="true" />
-            {event.venue}
-          </p>
-          <p
-            className="flex items-center gap-3"
-            style={{ color: 'var(--color-text)' }}
-          >
-            <Ticket aria-hidden="true" />
-            {event.seats_available} seats available
-          </p>
-          <p
-            className="font-bold"
-            style={{ color: 'var(--color-primary)' }}
-          >
-            ₹{Number(event.ticket_price).toFixed(2)}
-          </p>
+        {/* Event Banner */}
+        <div className="relative">
+          {event.image_url ? (
+            <img
+              src={getEventImageUrl(event.image_url)}
+              alt={event.name}
+              className="h-64 w-full object-cover sm:h-80"
+            />
+          ) : (
+            <div
+              className="flex h-56 w-full items-center justify-center sm:h-64"
+              style={{
+                background:
+                  'linear-gradient(135deg, color-mix(in srgb, var(--color-primary) 20%, var(--color-background)), color-mix(in srgb, #ec4899 14%, var(--color-background)))',
+                color: 'var(--color-primary)',
+              }}
+            >
+              <Ticket size={56} aria-hidden="true" />
+            </div>
+          )}
+          <div className="absolute left-5 top-5 flex flex-wrap items-center gap-2">
+            <span
+              className="rounded-full px-3.5 py-1 text-xs font-bold backdrop-blur-md"
+              style={{
+                color: 'var(--color-primary)',
+                backgroundColor:
+                  'color-mix(in srgb, var(--color-surface) 88%, transparent)',
+                border: '1px solid var(--color-border)',
+              }}
+            >
+              {event.category}
+            </span>
+            <span
+              className="rounded-full px-3.5 py-1 text-xs font-bold capitalize backdrop-blur-md"
+              style={{
+                color:
+                  event.status === 'cancelled'
+                    ? 'var(--color-error)'
+                    : event.status === 'completed'
+                      ? 'var(--color-muted)'
+                      : 'var(--color-success)',
+                backgroundColor:
+                  'color-mix(in srgb, var(--color-surface) 88%, transparent)',
+                border: '1px solid var(--color-border)',
+              }}
+            >
+              {event.status ?? 'active'}
+            </span>
+          </div>
         </div>
+
+        <div className="p-6 sm:p-10">
+          <Typography
+            component="h1"
+            sx={{
+              color: 'var(--color-text)',
+              fontWeight: 800,
+              fontSize: { xs: '1.75rem', sm: '2.35rem' },
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em',
+            }}
+          >
+            {event.name}
+          </Typography>
+
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {[
+              {
+                icon: CalendarDays,
+                label: 'Date & Time',
+                value: formatDate(event.event_date),
+              },
+              {
+                icon: MapPin,
+                label: 'Venue',
+                value: event.venue,
+              },
+              {
+                icon: Ticket,
+                label: 'Availability',
+                value: `${event.seats_available} seats available`,
+              },
+            ].map(({ icon: Icon, label, value }) => (
+              <div
+                key={label}
+                className="flex items-center gap-3.5 rounded-2xl border p-4"
+                style={{
+                  backgroundColor: 'var(--color-background)',
+                  borderColor: 'var(--color-border)',
+                }}
+              >
+                <div
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                  style={{
+                    backgroundColor:
+                      'color-mix(in srgb, var(--color-primary) 14%, transparent)',
+                    color: 'var(--color-primary)',
+                  }}
+                >
+                  <Icon size={20} aria-hidden="true" />
+                </div>
+                <div>
+                  <p
+                    className="text-xs font-semibold"
+                    style={{ color: 'var(--color-muted)' }}
+                  >
+                    {label}
+                  </p>
+                  <p
+                    className="text-sm font-bold"
+                    style={{ color: 'var(--color-text)' }}
+                  >
+                    {value}
+                  </p>
+                </div>
+              </div>
+            ))}
+
+            <div
+              className="flex items-center justify-between rounded-2xl border p-4"
+              style={{
+                backgroundColor: 'var(--color-background)',
+                borderColor: 'var(--color-border)',
+              }}
+            >
+              <div>
+                <p
+                  className="text-xs font-semibold"
+                  style={{ color: 'var(--color-muted)' }}
+                >
+                  Ticket Price
+                </p>
+                <p
+                  className="text-xl font-extrabold"
+                  style={{ color: 'var(--color-primary)' }}
+                >
+                  ₹{Number(event.ticket_price).toFixed(2)}
+                </p>
+              </div>
+            </div>
+          </div>
 
         <form
           onSubmit={handleBook}
@@ -195,7 +293,15 @@ function EventDetails() {
               sx={{
                 backgroundColor: 'var(--color-primary)',
                 color: 'var(--color-white)',
+                borderRadius: '12px',
+                px: 3,
+                py: 1,
+                fontWeight: 700,
                 '&:hover': { backgroundColor: 'var(--color-primary-dark)' },
+                '&.Mui-disabled': {
+                  backgroundColor: 'var(--color-border)',
+                  color: 'var(--color-muted)',
+                },
               }}
             >
               {isBooking
@@ -211,9 +317,15 @@ function EventDetails() {
           </div>
         </form>
 
-        <Button component={Link} to="/events" sx={{ mt: 4 }}>
+        <Button
+          component={Link}
+          to="/events"
+          startIcon={<ArrowLeft size={16} />}
+          sx={{ mt: 4, color: 'var(--color-primary)' }}
+        >
           Back to events
         </Button>
+        </div>
       </div>
     </section>
   )

@@ -2,15 +2,19 @@ import { Drawer } from '@mui/material'
 import {
   CalendarDays,
   LayoutDashboard,
+  Ticket,
   UserRound,
+  Users,
 } from 'lucide-react'
 import { NavLink } from 'react-router-dom'
 
 import { useProfileQuery } from '../api/authApi'
 
 const links = [
-  { label: 'Dashboard', to: '/', icon: LayoutDashboard },
+  { label: 'Dashboard', to: '/admin/dashboard', icon: LayoutDashboard },
   { label: 'Events', to: '/admin/events', icon: CalendarDays },
+  { label: 'Bookings', to: '/admin/bookings', icon: Ticket },
+  { label: 'Users', to: '/admin/users', icon: Users },
   { label: 'Profile', to: '/profile', icon: UserRound },
 ]
 

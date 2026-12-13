@@ -23,8 +23,8 @@ import { Link } from 'react-router-dom'
 import { useProfileQuery } from '../api/authApi'
 import { useGetEventsQuery } from '../api/eventApi'
 import heroImage from '../assets/hero.jpg'
+import EventCard from '../components/EventCard'
 import HeroBanner from '../components/HeroBanner'
-import { getEventImageUrl } from '../utils/eventImage'
 
 const formatDate = (value) =>
   new Intl.DateTimeFormat('en-IN', {
@@ -166,124 +166,7 @@ function Home() {
         ) : (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {featuredEvents.map((event, index) => (
-              <motion.div
-                key={event.id}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.45, delay: index * 0.1 }}
-                whileHover={{ y: -6 }}
-                className="flex"
-              >
-                <Link
-                  to={`/events/${event.id}`}
-                  className="group flex w-full flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:shadow-xl"
-                style={{
-                  backgroundColor: 'var(--color-surface)',
-                  borderColor: 'var(--color-border)',
-                }}
-              >
-                {event.image_url ? (
-                  <div className="overflow-hidden">
-                    <img
-                      src={getEventImageUrl(event.image_url)}
-                      alt={event.name}
-                      className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  </div>
-                ) : (
-                  <div
-                    className="flex h-44 w-full items-center justify-center"
-                    style={{
-                      backgroundColor:
-                        'color-mix(in srgb, var(--color-primary) 10%, var(--color-background))',
-                      color: 'var(--color-primary)',
-                    }}
-                  >
-                    <Ticket
-                      size={36}
-                      aria-hidden="true"
-                      className="transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110"
-                    />
-                  </div>
-                )}
-
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span
-                        className="inline-block rounded-full px-3 py-1 text-xs font-semibold"
-                        style={{
-                          color: 'var(--color-primary)',
-                          backgroundColor:
-                            'color-mix(in srgb, var(--color-primary) 12%, transparent)',
-                        }}
-                      >
-                        {event.category}
-                      </span>
-                      <span
-                        className="inline-block rounded-full px-3 py-1 text-xs font-semibold capitalize"
-                        style={{
-                          color:
-                            event.status === 'cancelled'
-                              ? 'var(--color-error)'
-                              : event.status === 'completed'
-                                ? 'var(--color-muted)'
-                                : 'var(--color-success)',
-                          backgroundColor:
-                            event.status === 'cancelled'
-                              ? 'color-mix(in srgb, var(--color-error) 12%, transparent)'
-                              : event.status === 'completed'
-                                ? 'color-mix(in srgb, var(--color-muted) 12%, transparent)'
-                                : 'color-mix(in srgb, var(--color-success) 12%, transparent)',
-                        }}
-                      >
-                        {event.status ?? 'active'}
-                      </span>
-                    </div>
-                    <Typography
-                      variant="h6"
-                      fontWeight={700}
-                      className="mt-3"
-                      style={{ color: 'var(--color-text)' }}
-                    >
-                      {event.name}
-                    </Typography>
-                    <div
-                      className="mt-3 space-y-1.5 text-sm"
-                      style={{ color: 'var(--color-muted)' }}
-                    >
-                      <p className="flex items-center gap-2">
-                        <CalendarDays size={15} aria-hidden="true" />
-                        {formatDate(event.event_date)}
-                      </p>
-                      <p className="flex items-center gap-2">
-                        <MapPin size={15} aria-hidden="true" />
-                        {event.venue}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div
-                    className="mt-5 flex items-center justify-between border-t pt-4"
-                    style={{ borderColor: 'var(--color-border)' }}
-                  >
-                    <span
-                      className="text-lg font-bold"
-                      style={{ color: 'var(--color-primary)' }}
-                    >
-                      ₹{Number(event.ticket_price).toFixed(2)}
-                    </span>
-                    <span
-                      className="text-xs font-semibold"
-                      style={{ color: 'var(--color-muted)' }}
-                    >
-                      {event.seats_available} seats left
-                    </span>
-                  </div>
-                </div>
-                </Link>
-              </motion.div>
+              <EventCard key={event.id} event={event} index={index} />
             ))}
           </div>
         )}

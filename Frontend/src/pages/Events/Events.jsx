@@ -1,25 +1,56 @@
 import {
   Button,
-  Card,
-  CardContent,
-  Chip,
+  MenuItem,
   Pagination,
   TextField,
   Typography,
 } from '@mui/material'
-import { CalendarDays, MapPin, Search } from 'lucide-react'
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 
 import { useGetEventsQuery } from '../../api/eventApi'
+import EventCard from '../../components/EventCard'
+import { useSettings } from '../../context/settings'
 
-const formatDate = (value) =>
-  new Intl.DateTimeFormat('en-IN', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(new Date(value))
+const eventCategories = [
+  'Music',
+  'Technology',
+  'Sports',
+  'Arts',
+  'Business',
+  'Education',
+  'Food',
+  'Entertainment',
+  'Other',
+]
+
+const textFieldSx = {
+  '& .MuiOutlinedInput-root': {
+    color: 'var(--color-text)',
+    '& fieldset': { borderColor: 'var(--color-border)' },
+    '&:hover fieldset': { borderColor: 'var(--color-primary)' },
+    '&.Mui-focused fieldset': { borderColor: 'var(--color-primary)' },
+  },
+  '& .MuiInputLabel-root': { color: 'var(--color-muted)' },
+  '& .MuiSvgIcon-root': { color: 'var(--color-muted)' },
+}
+
+const menuPaperSx = {
+  backgroundColor: 'var(--color-background)',
+  color: 'var(--color-text)',
+  border: '1px solid var(--color-border)',
+  borderRadius: '12px',
+  mt: 0.5,
+  '& .MuiMenuItem-root:hover': {
+    backgroundColor: 'color-mix(in srgb, var(--color-primary) 14%, transparent)',
+  },
+  '& .MuiMenuItem-root.Mui-selected': {
+    backgroundColor: 'color-mix(in srgb, var(--color-primary) 22%, transparent)',
+  },
+}
 
 function Events() {
+  const { theme } = useSettings()
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const [filters, setFilters] = useState({
     search: '',
     name: '',
@@ -41,102 +72,203 @@ function Events() {
     }))
 
   return (
-    <section>
-      <div className="mb-8">
-        <Typography
-          variant="h3"
-          component="h1"
-          fontWeight={700}
-          style={{ color: 'var(--color-text)' }}
-        >
-          Upcoming events
-        </Typography>
-        <Typography
-          className="mt-2"
-          style={{ color: 'var(--color-muted)' }}
-        >
-          Discover concerts, workshops, and experiences near you.
-        </Typography>
+    <section className="-mt-4 sm:-mt-6">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <Typography
+            component="h1"
+            sx={{
+              color: 'var(--color-text)',
+              fontFamily: "'Plus Jakarta Sans', 'Poppins', 'Inter', system-ui, sans-serif",
+              fontWeight: 700,
+              fontSize: { xs: '1.85rem', sm: '2.25rem' },
+              lineHeight: 1.15,
+              letterSpacing: '-0.02em',
+            }}
+          >
+            Explore{' '}
+            <span
+              className="bg-clip-text text-transparent"
+              style={{
+                backgroundImage:
+                  'linear-gradient(90deg, var(--color-primary), #ec4899)',
+              }}
+            >
+              Events
+            </span>
+          </Typography>
+          <Typography
+            className="mt-1.5"
+            style={{ color: 'var(--color-muted)' }}
+          >
+            Discover concerts, workshops, and experiences near you.
+          </Typography>
+        </div>
+        {data?.pagination && (
+          <span
+            className="rounded-full border px-4 py-1.5 text-xs font-semibold"
+            style={{
+              backgroundColor: 'var(--color-surface)',
+              borderColor: 'var(--color-border)',
+              color: 'var(--color-muted)',
+            }}
+          >
+            {data.pagination.total} events available
+          </span>
+        )}
       </div>
 
       <div
-        className="mb-8 grid gap-4 rounded-2xl border p-4 sm:grid-cols-2 lg:grid-cols-3"
+        className="mb-8 rounded-2xl border p-5"
         style={{
           backgroundColor: 'var(--color-surface)',
           borderColor: 'var(--color-border)',
         }}
       >
-        <TextField
-          fullWidth
-          label="Search events"
-          value={filters.search}
-          onChange={(event) =>
-            updateFilter('search', event.target.value)
-          }
-          slotProps={{
-            input: {
-              startAdornment: (
-                <Search
-                  aria-hidden="true"
-                  size={18}
-                  className="mr-2"
-                />
-              ),
-            },
-          }}
-        />
-        <TextField
-          fullWidth
-          label="Category"
-          value={filters.category}
-          onChange={(event) =>
-            updateFilter('category', event.target.value)
-          }
-        />
-        <TextField
-          fullWidth
-          label="Event name"
-          value={filters.name}
-          onChange={(event) =>
-            updateFilter('name', event.target.value)
-          }
-        />
-        <TextField
-          fullWidth
-          label="Venue"
-          value={filters.venue}
-          onChange={(event) =>
-            updateFilter('venue', event.target.value)
-          }
-        />
-        <TextField
-          fullWidth
-          label="Date"
-          type="date"
-          value={filters.date}
-          onChange={(event) =>
-            updateFilter('date', event.target.value)
-          }
-          slotProps={{ inputLabel: { shrink: true } }}
-        />
-        <TextField
-          fullWidth
-          label="Minimum price"
-          type="number"
-          value={filters.minPrice}
-          onChange={(event) =>
-            updateFilter('minPrice', event.target.value)
-          }
-        />
-        <TextField
-          fullWidth
-          label="Maximum price"
-          type="number"
-          value={filters.maxPrice}
-          onChange={(event) =>
-            updateFilter('maxPrice', event.target.value)
-          }
-        />
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Button
+            variant={filtersOpen ? 'contained' : 'outlined'}
+            onClick={() => setFiltersOpen((prev) => !prev)}
+            sx={
+              filtersOpen
+                ? {
+                    backgroundColor: 'var(--color-primary)',
+                    color: 'var(--color-white)',
+                    '&:hover': { backgroundColor: 'var(--color-primary-dark)' },
+                  }
+                : {
+                    borderColor: 'var(--color-border)',
+                    color: 'var(--color-text)',
+                  }
+            }
+          >
+            {filtersOpen ? 'Hide filters' : 'Show filters'}
+          </Button>
+        </div>
+
+        {filtersOpen && (
+          <div className="mt-4 space-y-4">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <TextField
+                size="small"
+                label="Event code"
+                value={filters.eventCode ?? ''}
+                onChange={(event) => updateFilter('eventCode', event.target.value)}
+                sx={textFieldSx}
+              />
+              <TextField
+                size="small"
+                label="Event name"
+                value={filters.name}
+                onChange={(event) => updateFilter('name', event.target.value)}
+                sx={textFieldSx}
+              />
+              <TextField
+                size="small"
+                label="Venue"
+                value={filters.venue}
+                onChange={(event) => updateFilter('venue', event.target.value)}
+                sx={textFieldSx}
+              />
+              <TextField
+                size="small"
+                label="Date and time"
+                type="datetime-local"
+                value={filters.dateTime ?? ''}
+                onChange={(event) => updateFilter('dateTime', event.target.value)}
+                slotProps={{ inputLabel: { shrink: true } }}
+                sx={{
+                  ...textFieldSx,
+                  '& input[type="datetime-local"]': {
+                    colorScheme: theme === 'dark' ? 'dark' : 'light',
+                  },
+                }}
+              />
+              <TextField
+                select
+                size="small"
+                label="Category"
+                value={filters.category}
+                onChange={(event) => updateFilter('category', event.target.value)}
+                sx={textFieldSx}
+                slotProps={{
+                  select: { MenuProps: { slotProps: { paper: { sx: menuPaperSx } } } },
+                }}
+              >
+                <MenuItem value="">All</MenuItem>
+                {eventCategories.map((cat) => (
+                  <MenuItem key={cat} value={cat}>
+                    {cat}
+                  </MenuItem>
+                ))}
+              </TextField>
+              <TextField
+                select
+                size="small"
+                label="Status"
+                value={filters.status ?? ''}
+                onChange={(event) => updateFilter('status', event.target.value)}
+                sx={textFieldSx}
+                slotProps={{
+                  select: { MenuProps: { slotProps: { paper: { sx: menuPaperSx } } } },
+                }}
+              >
+                <MenuItem value="">All</MenuItem>
+                <MenuItem value="active">Active</MenuItem>
+                <MenuItem value="cancelled">Cancelled</MenuItem>
+                <MenuItem value="completed">Completed</MenuItem>
+              </TextField>
+              <TextField
+                size="small"
+                label="Minimum ticket price"
+                type="number"
+                value={filters.minPrice}
+                onChange={(event) => updateFilter('minPrice', event.target.value)}
+                sx={textFieldSx}
+              />
+              <TextField
+                size="small"
+                label="Maximum ticket price"
+                type="number"
+                value={filters.maxPrice}
+                onChange={(event) => updateFilter('maxPrice', event.target.value)}
+                sx={textFieldSx}
+              />
+              <TextField
+                size="small"
+                label="Available seats"
+                type="number"
+                value={filters.seatsAvailable ?? ''}
+                onChange={(event) => updateFilter('seatsAvailable', event.target.value)}
+                sx={textFieldSx}
+              />
+            </div>
+
+            <div className="flex justify-end">
+              <Button
+                variant="text"
+                onClick={() =>
+                  setFilters({
+                    page: 1,
+                    limit: 9,
+                    eventCode: '',
+                    name: '',
+                    venue: '',
+                    dateTime: '',
+                    category: '',
+                    status: '',
+                    minPrice: '',
+                    maxPrice: '',
+                    seatsAvailable: '',
+                  })
+                }
+                sx={{ color: 'var(--color-primary)' }}
+              >
+                Clear filters
+              </Button>
+            </div>
+          </div>
+        )}
       </div>
 
       {isLoading ? (
@@ -145,62 +277,9 @@ function Events() {
         </Typography>
       ) : data?.events?.length ? (
         <>
-          <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            {data.events.map((event) => (
-              <Card
-                key={event.id}
-                sx={{
-                  backgroundColor: 'var(--color-surface)',
-                  color: 'var(--color-text)',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: '16px',
-                  boxShadow: 'none',
-                }}
-              >
-                <CardContent className="p-6">
-                  <Chip
-                    label={event.category}
-                    size="small"
-                    sx={{
-                      backgroundColor:
-                        'color-mix(in srgb, var(--color-primary) 12%, transparent)',
-                      color: 'var(--color-primary)',
-                    }}
-                  />
-                  <Typography
-                    variant="h5"
-                    fontWeight={700}
-                    className="mt-4"
-                  >
-                    {event.name}
-                  </Typography>
-                  <div
-                    className="mt-4 space-y-2 text-sm"
-                    style={{ color: 'var(--color-muted)' }}
-                  >
-                    <p className="flex items-center gap-2">
-                      <CalendarDays aria-hidden="true" size={18} />
-                      {formatDate(event.event_date)}
-                    </p>
-                    <p className="flex items-center gap-2">
-                      <MapPin aria-hidden="true" size={18} />
-                      {event.venue}
-                    </p>
-                  </div>
-                  <div className="mt-6 flex items-center justify-between">
-                    <Typography fontWeight={700}>
-                      ₹{Number(event.ticket_price).toFixed(2)}
-                    </Typography>
-                    <Button
-                      component={Link}
-                      to={`/events/${event.id}`}
-                      variant="contained"
-                    >
-                      View event
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+            {data.events.map((event, index) => (
+              <EventCard key={event.id} event={event} index={index} />
             ))}
           </div>
 

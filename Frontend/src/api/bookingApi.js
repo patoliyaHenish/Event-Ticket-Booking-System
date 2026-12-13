@@ -10,7 +10,36 @@ export const bookingApi = baseApi.injectEndpoints({
       }),
       invalidatesTags: ['Events', 'Bookings'],
     }),
+    getMyBookings: builder.query({
+      query: () => '/bookings/me',
+      providesTags: ['Bookings'],
+    }),
+    getAllBookings: builder.query({
+      query: (filters = {}) => {
+        const params = new URLSearchParams()
+        Object.entries(filters).forEach(([key, value]) => {
+          if (value !== undefined && value !== null && value !== '') {
+            params.set(key, String(value))
+          }
+        })
+        const qs = params.toString()
+        return qs ? `/bookings?${qs}` : '/bookings'
+      },
+      providesTags: ['Bookings'],
+    }),
+    cancelBooking: builder.mutation({
+      query: (id) => ({
+        url: `/bookings/${id}/cancel`,
+        method: 'POST',
+      }),
+      invalidatesTags: ['Bookings', 'Events'],
+    }),
   }),
 })
 
-export const { useBookTicketsMutation } = bookingApi
+export const {
+  useBookTicketsMutation,
+  useGetAllBookingsQuery,
+  useGetMyBookingsQuery,
+  useCancelBookingMutation,
+} = bookingApi

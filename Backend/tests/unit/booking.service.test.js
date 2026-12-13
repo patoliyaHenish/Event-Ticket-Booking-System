@@ -72,3 +72,66 @@ test('bookTickets propagates EVENT_NOT_FOUND, EVENT_STARTED, and INSUFFICIENT_SE
     );
   }
 });
+
+test('getMyBookings returns only authenticated user bookings', async () => {
+  const sample = [
+    {
+      id: 1,
+      event_id: 5,
+      event_name: 'Concert',
+      venue: 'Surat',
+      event_date: '2027-01-01T18:00:00.000Z',
+      tickets: 2,
+      total_price: '998.00',
+      booked_at: '2026-12-12T10:00:00.000Z',
+      status: 'confirmed',
+    },
+  ];
+  let receivedUserId = null;
+  const service = createBookingService({
+    findBookingsByUserId: async (userId) => {
+      receivedUserId = userId;
+      return sample;
+    },
+  });
+
+  const bookings = await service.getMyBookings({ userId: 7 });
+  assert.equal(receivedUserId, 7);
+  assert.deepEqual(bookings, sample);
+});
+
+test('cancelBooking cancels a confirmed booking and restores seats', async () => {
+  let receivedArgs = null;
+  const service = createBookingService({
+    cancelBookingTransaction: async (args) => {
+      receivedArgs = args;
+      return { id: args.bookingId, status: 'cancelled' };
+    },
+  });
+
+  const result = await service.cancelBooking({ bookingId: 10, userId: 7 });
+  assert.deepEqual(receivedArgs, { bookingId: 10, userId: 7 });
+  assert.equal(result.status, 'cancelled');
+});
+
+test('cancelBooking propagates BOOKING_NOT_FOUND, BOOKING_FORBIDDEN, BOOKING_ALREADY_CANCELLED, and EVENT_STARTED', async () => {
+  for (const code of [
+    'BOOKING_NOT_FOUND',
+    'BOOKING_FORBIDDEN',
+    'BOOKING_ALREADY_CANCELLED',
+    'EVENT_STARTED',
+  ]) {
+    const service = createBookingService({
+      cancelBookingTransaction: async () => {
+        const err = new Error(code);
+        err.code = code;
+        throw err;
+      },
+    });
+
+    await assert.rejects(
+      () => service.cancelBooking({ bookingId: 10, userId: 7 }),
+      (err) => err.code === code
+    );
+  }
+});

@@ -25,14 +25,6 @@ function HeroBanner() {
         ease: 'power3.out',
         clearProps: 'transform,opacity',
       })
-
-      gsap.to('.hero-image-float', {
-        y: -10,
-        duration: 3,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-      })
     }, heroRef)
 
     return () => ctx.revert()
