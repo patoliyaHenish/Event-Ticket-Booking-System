@@ -6,7 +6,7 @@ Project Documentation :-
 
 3. 
 ## My AI Usage
-
+  
 ### AI Tools Used
 
 - **GitHub Copilot (Copilot SDK in VS Code):** Used as an AI coding assistant to inspect the backend, implement the user registration flow, and validate the result.
@@ -191,3 +191,21 @@ The Phase 1 Ticket Booking implementation with Antigravity reinforced the value 
 The Frontend Ticket Booking and interactive Home Hero updates with Antigravity showed how AI can combine functional flows with engaging UI. Antigravity connected `bookingApi.js` to `EventDetails.jsx` and `MyBookings.jsx`, preserved the redirect path across login/registration, and built `HeroBanner.jsx`, `BubbleCanvas.jsx`, `EventCard.jsx`, `Home.jsx`, and `Footer.jsx` using GSAP, Framer Motion, Locomotive Scroll, and HTML Canvas physics—iteratively refining typography, spacing, light/dark contrast, card hover animations, and smooth section navigation based on visual feedback.
 
 The Phase 2 & 3 Ticket Booking implementation (`GET /api/bookings/me` and `POST /api/bookings/:id/cancel`) completed the end-to-end booking lifecycle. Writing failing tests first ensured proper ownership, event-start, and duplicate-cancellation checks, while transactional `SELECT ... FOR UPDATE` locking guaranteed safe seat restoration.
+
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+![alt text](image-3.png)
+![alt text](image-4.png)
+![alt text](image-5.png)
+![alt text](image-6.png)
+![alt text](image-7.png)
+![alt text](image-8.png)
+![alt text](image-9.png)
+![alt text](image-10.png)
+![alt text](image-11.png)
+![alt text](image-12.png)
+![alt text](image-13.png)
+![alt text](image-14.png)
+![alt text](image-15.png)
+![alt text](image-16.png)
